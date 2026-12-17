@@ -110,6 +110,15 @@ class EndToEndTest(unittest.TestCase):
         self.page.write_text(DOC, encoding="latin-1")
         self.args = [str(self.page), "--competition", "Ligue Test", "--init", "--data-dir", str(self.data), "--saisies-dir", str(self.saisies)]
 
+    def test_manual_entry_file_is_never_overwritten(self):
+        self.saisies.mkdir()
+        manual = self.saisies / "J01.txt"
+        manual.write_text("# saisie manuelle, source : un journal\njournee 1\n", encoding="utf-8")
+        self.assertEqual(imp.main(self.args), 0)
+        self.assertEqual(manual.read_text(encoding="utf-8"), "# saisie manuelle, source : un journal\njournee 1\n")
+        self.assertTrue((self.saisies / "J01-rsssf.txt").exists())
+        self.assertIn("Importé de RSSSF", (self.saisies / "J02.txt").read_text(encoding="utf-8"))
+
     def test_import_writes_meta_teams_matches_and_history_files(self):
         self.assertEqual(imp.main(self.args), 0)
         meta = json.loads((self.data / "meta.json").read_text(encoding="utf-8"))

@@ -166,6 +166,8 @@ def to_saisie_files(doc, out_dir, url):
                 last = m["date"]
             lines.append(f"{m['home']} {m['hg']}-{m['ag']} {m['away']}")
         path = out_dir / f"J{n:02d}.txt"
+        if path.exists() and not path.read_text(encoding="utf-8").startswith("# Importé de RSSSF"):
+            path = out_dir / f"J{n:02d}-rsssf.txt"  # ne jamais écraser une saisie manuelle (source, buteurs)
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         paths.append(path)
     return paths

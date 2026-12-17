@@ -1,0 +1,12 @@
+# Journée 7 — source : Score SN (score.sn), pages d'équipe, consultées le 17 déc. 2026.
+# Contrôle : points et différence de buts des 8 premières équipes = classement affiché par Score SN.
+journee 7
+date 2026-11-28
+US Gorée 1-1 Teungueth FC
+Diambars de Saly 0-0 ASC Jaraaf
+Génération Foot 3-0 Guediawaye FC
+ASC HLM 1-1 Wally Daan
+AJEL 2-4 US Ouakam
+AS Pikine 0-0 Stade de Mbour
+Essamaye FC 0-1 La Linguère
+Dakar Sacré-Coeur 3-1 Casa Sports

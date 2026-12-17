@@ -347,7 +347,8 @@ function renderPlayerDetail(root, id) {
   const t = D.teams[p.team];
   const kpi = (v, l) => el("div", { class: "kpi" }, el("b", {}, v), el("span", {}, l));
   const ord = (n) => (n === 1 ? "1er" : `${n}e`);
-  const ranks = [p.scorer_rank && `${ord(p.scorer_rank)} au classement des buteurs`, p.assist_rank && `${ord(p.assist_rank)} au classement des passeurs`].filter(Boolean);
+  const ok = rankReliable();
+  const ranks = [ok && p.scorer_rank && `${ord(p.scorer_rank)} au classement des buteurs`, ok && p.assist_rank && `${ord(p.assist_rank)} au classement des passeurs`].filter(Boolean);
   // buts par match de l'équipe (les matchs sans but comptent pour 0)
   const perMatch = D.matches.filter((m) => m.played && (m.home === p.team || m.away === p.team))
     .map((m) => ({ matchday: m.matchday, goals: p.log.filter((e) => e.kind === "goal" && e.matchday === m.matchday).length }));
@@ -397,8 +398,8 @@ function exportPlayerPng(p) {
   tile(pad + 330, 620, 300, 260, p.best_streak, "Meilleure série");
   tile(pad + 660, 620, 300, 260, p.pens, "Penalties");
   g.textAlign = "left"; g.fillStyle = "#3ccb7a"; g.font = "600 40px system-ui, sans-serif";
-  if (p.scorer_rank) g.fillText(`${p.scorer_rank === 1 ? "1er" : p.scorer_rank + "e"} au classement des buteurs`, pad, 970, 960);
-  if (p.assist_rank) g.fillText(`${p.assist_rank === 1 ? "1er" : p.assist_rank + "e"} au classement des passeurs`, pad, 1030, 960);
+  if (p.scorer_rank && rankReliable()) g.fillText(`${p.scorer_rank === 1 ? "1er" : p.scorer_rank + "e"} au classement des buteurs`, pad, 970, 960);
+  if (p.assist_rank && rankReliable()) g.fillText(`${p.assist_rank === 1 ? "1er" : p.assist_rank + "e"} au classement des passeurs`, pad, 1030, 960);
   savePng(f.c, `joueur-${p.id}.png`);
 }
 
@@ -626,6 +627,12 @@ function setupTabs() {
     t.addEventListener("click", () => { location.hash = t.id.replace("tab-", ""); }));
   window.addEventListener("hashchange", route);
   route();
+}
+
+// Un rang de buteur n'a de sens que si (presque) tous les buts sont détaillés ; sinon on ne l'affiche pas (ni à l'écran, ni dans le PNG).
+function rankReliable() {
+  const st = D.stats;
+  return st.goals > 0 && st.goals_recorded / st.goals >= 0.8;
 }
 
 // Attribution de la source (exigée par la licence RSSSF) : texte + lien cliquable uniquement pour une URL http(s).

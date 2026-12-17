@@ -1,0 +1,16 @@
+# Journée 9 — source : Score SN (score.sn), pages d'équipe et de match, consultées le 17 déc. 2026.
+# Buteurs : seuls ceux affichés sur les pages de match lues (US Gorée-Casa, Diambars-Linguère).
+journee 9
+date 2026-12-12
+US Gorée 1-0 Casa Sports
+  US Gorée: Pape Cheikh Badiane 42'
+Wally Daan 2-2 Guediawaye FC
+Diambars de Saly 1-0 La Linguère
+  Diambars de Saly: Alassane Ngom 53'
+ASC HLM 1-2 AS Pikine
+Génération Foot 1-0 Stade de Mbour
+Essamaye FC 2-0 US Ouakam
+
+date 2026-12-13
+ASC Jaraaf 0-0 Dakar Sacré-Coeur
+AJEL 1-1 Teungueth FC

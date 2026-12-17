@@ -1,0 +1,13 @@
+# Journée 8 — source : Score SN (score.sn), pages d'équipe, consultées le 17 déc. 2026.
+journee 8
+date 2026-12-05
+Wally Daan 2-1 AS Pikine
+La Linguère 1-2 Dakar Sacré-Coeur
+
+date 2026-12-06
+ASC Jaraaf 2-1 US Gorée
+US Ouakam 0-1 Diambars de Saly
+Teungueth FC 1-2 Génération Foot
+Guediawaye FC 1-1 ASC HLM
+Casa Sports 0-0 AJEL
+Stade de Mbour 0-0 Essamaye FC
