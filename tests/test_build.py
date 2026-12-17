@@ -290,6 +290,17 @@ class FullBuildTest(unittest.TestCase):
         out = build.build(d / "teams.csv", d / "matches.csv", d / "meta.json", d / "goals.csv")
         self.assertEqual(out["meta"]["extra_sources"], [{"label": "Journée 6 : un journal", "url": "https://exemple.org/a"}])
 
+    def test_logos_are_detected_by_team_id(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "us-goree.png").write_bytes(b"x")
+        (d / "ajel.svg").write_bytes(b"x")
+        (d / "ajel.png").write_bytes(b"x")   # svg prioritaire
+        (d / "inconnu.png").write_bytes(b"x")  # sans équipe : ignoré
+        teams = {"us-goree": {}, "ajel": {}, "casa-sports": {}}
+        build.find_logos(teams, d)
+        self.assertEqual({k: v["logo"] for k, v in teams.items()},
+                         {"us-goree": "logos/us-goree.png", "ajel": "logos/ajel.svg", "casa-sports": ""})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -53,6 +53,21 @@ def load_teams(path=DATA / "teams.csv"):
     return teams
 
 
+LOGO_EXT = ("svg", "png", "webp", "jpg", "jpeg")
+LOGOS = ROOT / "site" / "logos"
+
+
+def find_logos(teams, logos_dir=LOGOS):
+    """Ajoute à chaque équipe « logo » : chemin relatif à site/ du fichier logos/<id>.<ext> s'il existe, sinon ''."""
+    for tid, t in teams.items():
+        t["logo"] = ""
+        for ext in LOGO_EXT:
+            if (Path(logos_dir) / f"{tid}.{ext}").is_file():
+                t["logo"] = f"logos/{tid}.{ext}"
+                break
+    return teams
+
+
 def load_matches(teams, path=DATA / "matches.csv"):
     cols = ["matchday", "date", "home", "away", "home_goals", "away_goals"]
     matches = []
@@ -416,8 +431,8 @@ def compute_stats(teams, matches, standings, goals=()):
 
 
 def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta_path=DATA / "meta.json",
-          goals_path=DATA / "goals.csv"):
-    teams = load_teams(teams_path)
+          goals_path=DATA / "goals.csv", logos_dir=LOGOS):
+    teams = find_logos(load_teams(teams_path), logos_dir)
     matches = load_matches(teams, matches_path)
     goals = load_goals(matches, goals_path)
     attach_goals(matches, goals)

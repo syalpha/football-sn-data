@@ -44,9 +44,17 @@ const signed = (n) => (n > 0 ? `+${n}` : String(n));
 
 let D; // données
 
-function teamTag(id) {
+function teamMark(id, big) {
   const t = D.teams[id];
-  return el("span", { class: "team" }, el("span", { class: "dot", style: `background:${t.color}` }), t.name);
+  const dot = el("span", { class: big ? "dot big" : "dot", style: `background:${t.color}` });
+  if (!t.logo) return dot;
+  const img = el("img", { class: big ? "logo big" : "logo", src: t.logo, alt: "", loading: "lazy" });
+  img.addEventListener("error", () => img.replaceWith(dot));
+  return img;
+}
+
+function teamTag(id) {
+  return el("span", { class: "team" }, teamMark(id), D.teams[id].name);
 }
 
 function formBadges(form) {
@@ -102,8 +110,22 @@ function savePng(canvas, filename) {
   }, "image/png");
 }
 
-/* rows : [{ rank, label, sub, color, cols: [texte, ...] }], colHeads : [{ text, x }] */
+/* Charge les logos des équipes données (Map id -> Image ; absent si pas de logo ou échec de chargement). */
+function loadLogos(ids) {
+  const out = new Map();
+  return Promise.all([...new Set(ids)].map((id) => new Promise((resolve) => {
+    const src = D.teams[id] && D.teams[id].logo;
+    if (!src) return resolve();
+    const img = new Image();
+    img.onload = () => { out.set(id, img); resolve(); };
+    img.onerror = () => resolve();
+    img.src = src;
+  }))).then(() => out);
+}
+
+/* rows : [{ rank, label, sub, color, logo?, cols: [texte, ...] }], colHeads : [{ text, x }] */
 function drawRows({ g, W, H, pad }, rows, colHeads, opts = {}) {
+  const lx = rows.some((r) => r.logo) ? 76 : 0; // place réservée aux logos
   const top = 230, rowH = Math.min(opts.maxRow || 120, (H - top - 150) / rows.length);
   g.font = "600 24px system-ui, sans-serif"; g.fillStyle = "#9db0a3"; g.textAlign = "right";
   colHeads.forEach((h) => g.fillText(h.text, h.x, top - 14));
@@ -112,8 +134,14 @@ function drawRows({ g, W, H, pad }, rows, colHeads, opts = {}) {
     g.fillStyle = i % 2 ? "#10241a" : "#0e2016"; g.fillRect(pad - 20, y, W - 2 * pad + 40, rowH);
     g.fillStyle = r.color; g.fillRect(pad - 20, y, 8, rowH);
     g.textAlign = "left"; g.fillStyle = "#9db0a3"; g.font = "600 34px system-ui, sans-serif"; g.fillText(String(r.rank), pad, mid);
-    g.fillStyle = "#ffffff"; g.font = "600 38px system-ui, sans-serif"; g.fillText(r.label, pad + 70, mid, 470);
-    if (r.sub) { g.fillStyle = "#9db0a3"; g.font = "26px system-ui, sans-serif"; g.fillText(r.sub, pad + 70, mid + 34, 470); }
+    if (lx && !r.logo) { g.fillStyle = r.color; g.beginPath(); g.arc(pad + 94, y + rowH / 2, 13, 0, Math.PI * 2); g.fill(); }  // pas de logo : pastille
+    if (r.logo) {
+      const box = Math.min(64, rowH - 14), k = Math.min(box / r.logo.naturalWidth, box / r.logo.naturalHeight);
+      const w = r.logo.naturalWidth * k, h = r.logo.naturalHeight * k;
+      g.drawImage(r.logo, pad + 62 + (box - w) / 2, y + (rowH - h) / 2, w, h);
+    }
+    g.fillStyle = "#ffffff"; g.font = "600 38px system-ui, sans-serif"; g.fillText(r.label, pad + 70 + lx, mid, 470 - lx);
+    if (r.sub) { g.fillStyle = "#9db0a3"; g.font = "26px system-ui, sans-serif"; g.fillText(r.sub, pad + 70 + lx, mid + 34, 470 - lx); }
     g.textAlign = "right";
     r.cols.forEach((t, k) => {
       g.fillStyle = k === r.cols.length - 1 ? "#3ccb7a" : "#c9d6cd";
@@ -123,20 +151,22 @@ function drawRows({ g, W, H, pad }, rows, colHeads, opts = {}) {
   });
 }
 
-function exportTablePng() {
+async function exportTablePng() {
+  const logos = await loadLogos(D.standings.map((r) => r.team));
   const f = drawFrame(D.meta.competition, `${D.meta.season} · après la J${D.meta.current_matchday}`);
   drawRows(f, D.standings.map((r) => ({
-    rank: r.rank, label: D.teams[r.team].name, color: D.teams[r.team].color, cols: [String(r.p), signed(r.gd), String(r.pts)],
+    rank: r.rank, label: D.teams[r.team].name, color: D.teams[r.team].color, logo: logos.get(r.team), cols: [String(r.p), signed(r.gd), String(r.pts)],
   })), [{ text: "J", x: 700 }, { text: "Diff", x: 800 }, { text: "Pts", x: 960 }]);
   savePng(f.c, `classement-J${D.meta.current_matchday}.png`);
 }
 
-function exportScorersPng(list, teamName) {
+async function exportScorersPng(list, teamName) {
+  const logos = await loadLogos(list.slice(0, 10).map((p) => p.team));
   const partial = D.stats.goals_recorded < D.stats.goals; // buts pas tous détaillés : le dire sur l'image partagée
   const f = drawFrame(partial ? "Buteurs · classement partiel" : "Meilleurs buteurs",
     `${D.meta.competition} · ${teamName || "toutes les équipes"} · ${partial ? `${D.stats.goals_recorded} buts sur ${D.stats.goals} détaillés` : `après la J${D.meta.current_matchday}`}`);
   drawRows(f, list.slice(0, 10).map((p) => ({
-    rank: p.rank, label: p.player, sub: D.teams[p.team].name, color: D.teams[p.team].color,
+    rank: p.rank, label: p.player, sub: D.teams[p.team].name, color: D.teams[p.team].color, logo: logos.get(p.team),
     cols: [String(p.assists), String(p.goals)],
   })), [{ text: "Passes", x: 800 }, { text: "Buts", x: 960 }], { maxRow: 110 });
   savePng(f.c, `buteurs-J${D.meta.current_matchday}.png`);
@@ -241,7 +271,7 @@ function playerTable(list, cols) {
     el("tbody", {}, list.map((p) => el("tr", {},
       el("td", {}, p.rank),
       el("td", { class: "player" },
-        el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), playerLink(p.team, p.player)),
+        el("span", { class: "team" }, teamMark(p.team), playerLink(p.team, p.player)),
         el("div", { class: "small" }, D.teams[p.team].name)),
       cols.map((c) => el("td", { class: c.main ? "num pts" : "num" }, c.get(p))))))));
 }
@@ -327,7 +357,7 @@ function renderPlayerList(root) {
           el("th", { scope: "col", class: "num" }, "Buts"), el("th", { scope: "col", class: "num" }, "Passes"))),
         el("tbody", {}, list.slice(0, LIMIT).map((p) => el("tr", {},
           el("td", { class: "player" },
-            el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), playerLink(p.team, p.player)),
+            el("span", { class: "team" }, teamMark(p.team), playerLink(p.team, p.player)),
             el("div", { class: "small" }, D.teams[p.team].name)),
           el("td", { class: "num pts" }, p.goals), el("td", { class: "num" }, p.assists)))))));
   };
@@ -484,13 +514,13 @@ function renderCompareView(arg) {
 
   const draw = () => {
     const A = D.teams[a], B = D.teams[b], sa = D.team_stats[a], sb = D.team_stats[b], h = headToHead(a, b);
-    const head = (t, s, side) => el("div", { class: `cmp-team ${side}` },
-      el("span", { class: "dot big", style: `background:${t.color}` }), el("b", {}, t.name),
+    const head = (tid, t, s, side) => el("div", { class: `cmp-team ${side}` },
+      teamMark(tid, true), el("b", {}, t.name),
       el("span", { class: "small" }, s.p > 0 ? `${s.rank}${s.rank === 1 ? "er" : "e"} · ${s.pts} pts` : "aucun match joué"));
     const scorer = (s, tid) => s.top_scorer ? [playerLink(tid, s.top_scorer.player), ` (${s.top_scorer.goals})`] : "–";
     const bw = (s) => s.biggest_win ? `${s.biggest_win.score.replace("-", " – ")} ${s.biggest_win.venue === "home" ? "vs" : "à"} ${D.teams[s.biggest_win.opponent].name}` : "–";
     fill(out, 
-      el("div", { class: "cmp-head" }, head(A, sa, "a"), el("span", { class: "vs" }, "vs"), head(B, sb, "b")),
+      el("div", { class: "cmp-head" }, head(a, A, sa, "a"), el("span", { class: "vs" }, "vs"), head(b, B, sb, "b")),
       el("div", { class: "toolbar" }, el("h2", {}, "Face à face"),
         sa.p + sb.p > 0 && el("button", { class: "btn", type: "button", onclick: () => exportComparePng(a, b) }, "Exporter en image (PNG)")),
       sa.p + sb.p === 0 && el("p", { class: "empty" }, "Ces équipes n'ont pas encore joué : la comparaison se remplira avec les résultats."),
@@ -516,7 +546,8 @@ function renderCompareView(arg) {
   draw();
 }
 
-function exportComparePng(a, b) {
+async function exportComparePng(a, b) {
+  const logos = await loadLogos([a, b]);
   const A = D.teams[a], B = D.teams[b], sa = D.team_stats[a], sb = D.team_stats[b];
   const f = drawFrame(`${A.name} vs ${B.name}`, `${D.meta.competition} · après la J${D.meta.current_matchday}`);
   const { g, W, H, pad } = f;
@@ -525,7 +556,13 @@ function exportComparePng(a, b) {
   const keys = ["Classement", "Points", "Points par match", "Victoires", "Buts marqués", "Buts encaissés",
     "Buts marqués par match", "Buts encaissés par match", "Matchs sans encaisser", "Points à domicile", "Points à l'extérieur"];
   const rows = keys.map((k) => METRICS.find((m) => m.label === k));
-  const top = 250, rowH = Math.min(92, (H - top - 120) / rows.length);
+  const top = logos.size ? 330 : 250, rowH = Math.min(92, (H - top - 120) / rows.length);
+  const drawLogo = (img, x, right) => {  // logo 84 px max, aligné sur le bord de la colonne de son équipe
+    const k = Math.min(84 / img.naturalWidth, 84 / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+    g.drawImage(img, right ? x - w : x, 224 + (84 - h) / 2, w, h);
+  };
+  if (logos.get(a)) drawLogo(logos.get(a), pad, false);
+  if (logos.get(b)) drawLogo(logos.get(b), W - pad, true);
   rows.forEach((m, i) => {
     const y = top + i * rowH, mid = y + rowH / 2 + 12, va = m.get(sa), vb = m.get(sb), w = winner(m, va, vb);
     g.fillStyle = i % 2 ? "#10241a" : "#0e2016"; g.fillRect(pad - 20, y, W - 2 * pad + 40, rowH);

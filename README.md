@@ -94,6 +94,13 @@ Ajoutez `--dry-run` pour tout contrôler sans rien écrire. L'importeur :
 
 Limites : le document ne contient **ni buteurs ni passeurs** (onglets Buteurs et Joueurs vides tant que vous ne remplissez pas `data/goals.csv`) et n'est à jour que jusqu'à sa date de mise à jour (19 nov. 2026, 5 journées). Pour rafraîchir à la main, relancez la commande **sans `--init`** (elle ne touche ni aux équipes ni à `goals.csv`). Le workflow `.github/workflows/refresh.yml` le fait chaque lundi : il vérifie le classement, commite seulement s'il y a du nouveau, puis redéploie le site ; si RSSSF change de format ou si le classement ne colle plus, il échoue sans rien écrire. Au-delà, la saisie manuelle (`scripts/saisie.py`) reste possible : les journées 6 à 9 ont ainsi été saisies avec leurs buteurs et minutes (`saisies/J06.txt` à `J09.txt`, 54 buts) depuis Score SN et Seneweb, contrôlées contre le classement affiché par Score SN (points, V/N/D, différence de buts, 72 matchs et 119 buts au total), et créditées dans `extra_sources` de `data/meta.json` (affiché en pied de page). Les conditions d'utilisation de Score SN interdisent l'aspiration automatisée : ces données ont été relevées à la main, quelques pages seulement, et ne doivent pas être récupérées par un script ; vérifiez les conditions d'utilisation de toute autre source avant de la réutiliser.
 
+## Logos des équipes
+Déposez un fichier par équipe dans `site/logos/`, nommé comme l'`id` de `data/teams.csv` : `us-goree.png`, `asc-jaraaf.svg`, etc. (formats `svg`, `png`, `webp`, `jpg`). Après `python3 scripts/build.py` (fait automatiquement au déploiement), le logo remplace la pastille de couleur dans le classement, les matchs, les listes de joueurs, la comparaison et les images PNG. Sans fichier, ou si le fichier est illisible, la pastille reste.
+
+Fichiers attendus : `us-goree`, `diambars-de-saly`, `asc-jaraaf`, `generation-foot`, `asc-hlm`, `ajel`, `wally-daan`, `as-pikine`, `guediawaye-fc`, `essamaye-fc`, `dakar-sacre-coeur`, `teungueth-fc`, `asc-la-linguere`, `us-ouakam`, `stade-de-mbour`, `casa-sports`.
+
+Les écussons sont des marques des clubs : n'utilisez que des fichiers dont vous avez le droit de vous servir (accord du club, de la ligue, ou fichiers que vous avez créés). Ne les copiez pas depuis le site d'un tiers : score.sn, par exemple, indique que logos et photos appartiennent à leurs détenteurs.
+
 ## Mise en ligne (GitHub Pages)
 Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie `site/` à chaque push sur `main`.
 À faire une seule fois : dépôt → **Settings → Pages → Source : GitHub Actions**. Une limite à connaître : GitHub Pages sur un dépôt privé dépend de votre offre GitHub ; sinon, hébergez le dossier `site/` ailleurs (Netlify, Cloudflare Pages).
