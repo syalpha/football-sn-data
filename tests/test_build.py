@@ -76,6 +76,71 @@ class ValidationTest(unittest.TestCase):
             build.load_matches(TEAMS, self.write("1,2026-01-01,a,b,1,0\n1,2026-01-01,a,b,2,0\n"))
 
 
+def g(team, player, minute="", assist="", kind="", md=1, home="a", away="b"):
+    return {"matchday": md, "home": home, "away": away, "team": team, "player": player,
+            "minute": minute, "assist": assist, "type": kind}
+
+
+class ScorersTest(unittest.TestCase):
+    def test_goals_assists_penalties_and_own_goals(self):
+        goals = [g("a", "Moussa", "10", "Pape"), g("a", "Moussa", "50", kind="pen"),
+                 g("a", "Pape", "70", "Moussa"), g("b", "Omar", "80"), g("b", "Moussa", "85", kind="og")]
+        scorers, assisters = build.compute_scorers(goals)
+        by = {(p["team"], p["player"]): p for p in scorers}
+        self.assertEqual((by[("a", "Moussa")]["goals"], by[("a", "Moussa")]["pens"], by[("a", "Moussa")]["assists"]), (2, 1, 1))
+        self.assertNotIn(("b", "Moussa"), by, "un csc ne compte pas comme but du joueur")
+        self.assertEqual(scorers[0]["player"], "Moussa")
+        self.assertEqual(assisters[0]["assists"], 1)
+
+    def test_ranks_are_independent_between_lists_and_ties_share_rank(self):
+        goals = [g("a", "X"), g("a", "X"), g("a", "Y"), g("b", "Z"), g("a", "W", assist="Y"), g("a", "W", assist="Y")]
+        scorers, assisters = build.compute_scorers(goals)
+        top = {p["player"]: p["rank"] for p in scorers}
+        self.assertEqual(top["X"], 1)   # 2 buts
+        self.assertEqual(top["W"], 1)   # 2 buts, 0 penalty, 0 passe -> ex æquo avec X
+        self.assertEqual(top["Y"], 3)   # 1 but (Y a 2 passes mais il est classé sur les buts)
+        self.assertEqual(assisters[0]["player"], "Y")
+        self.assertEqual(assisters[0]["rank"], 1)
+        self.assertEqual(top["Y"], 3, "le classement des passeurs ne doit pas écraser celui des buteurs")
+
+    def test_attach_goals_sorted_by_minute(self):
+        ms = [m(1, "a", "b", 2, 1)]
+        build.attach_goals(ms, [g("a", "P", "90+2"), g("b", "Q", "12"), g("a", "R", "45")])
+        self.assertEqual([x["player"] for x in ms[0]["goals"]], ["Q", "R", "P"])
+
+
+class GoalsValidationTest(unittest.TestCase):
+    MATCHES = [m(1, "a", "b", 2, 1), m(2, "b", "c", None, None)]
+
+    def load(self, text):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "goals.csv"
+        p.write_text("matchday,home,away,team,player,minute,assist,type\n" + text, encoding="utf-8")
+        return build.load_goals(self.MATCHES, p)
+
+    def test_missing_file_is_ok(self):
+        self.assertEqual(build.load_goals(self.MATCHES, Path(tempfile.mkdtemp()) / "nope.csv"), [])
+
+    def test_valid_partial_goals(self):
+        self.assertEqual(len(self.load("1,a,b,a,Moussa,10,,\n")), 1)  # 1 but sur 2 : partiel autorisé
+
+    def test_rejections(self):
+        cases = {
+            "1,a,b,a,Moussa,10,,\n1,a,b,a,Pape,20,,\n1,a,b,a,Omar,30,,\n": "score",     # trop de buts
+            "1,a,c,a,Moussa,10,,\n": "aucun match",
+            "2,b,c,b,Moussa,10,,\n": "pas encore de score",
+            "1,a,b,c,Moussa,10,,\n": "ne joue pas",
+            "1,a,b,a,,10,,\n": "buteur manquant",
+            "1,a,b,a,Moussa,10,,xx\n": "type invalide",
+            "1,a,b,a,Moussa,abc,,\n": "minute invalide",
+            "1,a,b,a,Moussa,10,Pape,pen\n": "passeur",
+            "1,a,b,a,Moussa,10,Moussa,\n": "passeur",
+        }
+        for text, msg in cases.items():
+            with self.subTest(text=text), self.assertRaisesRegex(build.DataError, msg):
+                self.load(text)
+
+
 class FullBuildTest(unittest.TestCase):
     def test_repo_data_builds(self):
         out = build.build()

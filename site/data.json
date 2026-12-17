@@ -4,7 +4,7 @@
   "season": "2026-27 (DÉMO)",
   "demo": true,
   "source": "Données fictives générées par scripts/make_demo.py",
-  "generated": "2026-12-17 10:15 UTC",
+  "generated": "2026-12-17 10:21 UTC",
   "matchdays": [
    1,
    2,
@@ -235,7 +235,44 @@
    "away": "tam",
    "hg": 2,
    "ag": 3,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "8",
+     "assist": "Demba Wade",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "10",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Daouda Diagne",
+     "minute": "16",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "54",
+     "assist": "Lamine Gueye",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Pape Niang",
+     "minute": "60",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 1,
@@ -244,7 +281,37 @@
    "away": "tou",
    "hg": 4,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "kao",
+     "player": "Demba Coly",
+     "minute": "49",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "66",
+     "assist": "Modou Diop",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "78",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Assane Camara",
+     "minute": "82",
+     "assist": "Demba Coly",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 1,
@@ -253,7 +320,30 @@
    "away": "thi",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "thi",
+     "player": "Bocar Manga",
+     "minute": "39",
+     "assist": "",
+     "type": "og"
+    },
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "65",
+     "assist": "Boubacar Ndiaye",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Ousmane Gomis",
+     "minute": "65",
+     "assist": "Serigne Thiam",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 1,
@@ -262,7 +352,23 @@
    "away": "zig",
    "hg": 2,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "79",
+     "assist": "Abdou Mbaye",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Aliou Coly",
+     "minute": "81",
+     "assist": "",
+     "type": "og"
+    }
+   ]
   },
   {
    "matchday": 2,
@@ -271,7 +377,23 @@
    "away": "thi",
    "hg": 1,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "thi",
+     "player": "Gora Diop",
+     "minute": "25",
+     "assist": "Ousmane Gomis",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "75",
+     "assist": "Cheikh Ndao",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 2,
@@ -280,7 +402,23 @@
    "away": "dak",
    "hg": 2,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "mbo",
+     "player": "Idy Keita",
+     "minute": "55",
+     "assist": "Boubacar Ndiaye",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Boubacar Ndiaye",
+     "minute": "85",
+     "assist": "Idy Keita",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 2,
@@ -289,7 +427,23 @@
    "away": "tou",
    "hg": 0,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Saliou Gomis",
+     "minute": "2",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Mor Ba",
+     "minute": "52",
+     "assist": "",
+     "type": "pen"
+    }
+   ]
   },
   {
    "matchday": 2,
@@ -298,7 +452,37 @@
    "away": "zig",
    "hg": 3,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "4",
+     "assist": "Ousmane Diouf",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Latyr Bassène",
+     "minute": "20",
+     "assist": "Diaga Keita",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Demba Wade",
+     "minute": "74",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Demba Wade",
+     "minute": "78",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 3,
@@ -307,7 +491,37 @@
    "away": "zig",
    "hg": 2,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "zig",
+     "player": "Latyr Bassène",
+     "minute": "50",
+     "assist": "Aliou Coly",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Ablaye Lô",
+     "minute": "70",
+     "assist": "Pape Niang",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Mamadou Fall",
+     "minute": "74",
+     "assist": "Pape Niang",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "79",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 3,
@@ -316,7 +530,16 @@
    "away": "mbo",
    "hg": 1,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "54",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 3,
@@ -325,7 +548,30 @@
    "away": "thi",
    "hg": 2,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Abdou Mbaye",
+     "minute": "23",
+     "assist": "Ismaïla Coly",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "24",
+     "assist": "Abdou Ba",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Mbaye Sy",
+     "minute": "31",
+     "assist": "Ousmane Gomis",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 3,
@@ -334,7 +580,8 @@
    "away": "tou",
    "hg": 0,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": []
   },
   {
    "matchday": 4,
@@ -343,7 +590,30 @@
    "away": "dak",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "kao",
+     "player": "Assane Camara",
+     "minute": "19",
+     "assist": "Modou Diop",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Ablaye Lô",
+     "minute": "32",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "dak",
+     "player": "Ablaye Lô",
+     "minute": "69",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 4,
@@ -352,7 +622,37 @@
    "away": "mbo",
    "hg": 2,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Demba Sagna",
+     "minute": "19",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "35",
+     "assist": "Boubacar Ndiaye",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Ousmane Ndao",
+     "minute": "73",
+     "assist": "Demba Sagna",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "85",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 4,
@@ -361,7 +661,30 @@
    "away": "thi",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "22",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "thi",
+     "player": "Massamba Dione",
+     "minute": "24",
+     "assist": "Serigne Thiam",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Gora Diop",
+     "minute": "66",
+     "assist": "Massamba Dione",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 4,
@@ -370,7 +693,44 @@
    "away": "tou",
    "hg": 3,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Mor Ba",
+     "minute": "7",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "19",
+     "assist": "Latyr Bassène",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "22",
+     "assist": "Tidiane Mbaye",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Samba Diagne",
+     "minute": "29",
+     "assist": "Diaga Keita",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Aliou Coly",
+     "minute": "73",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 5,
@@ -379,7 +739,30 @@
    "away": "tou",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "57",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "58",
+     "assist": "Tidiane Mbaye",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Ablaye Lô",
+     "minute": "83",
+     "assist": "Daouda Diagne",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 5,
@@ -388,7 +771,44 @@
    "away": "kao",
    "hg": 4,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "12",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "sai",
+     "player": "Demba Sagna",
+     "minute": "57",
+     "assist": "Abdou Ba",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "58",
+     "assist": "Abdou Ba",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Modou Diop",
+     "minute": "62",
+     "assist": "Aliou Sagna",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "65",
+     "assist": "Ismaïla Coly",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 5,
@@ -397,7 +817,37 @@
    "away": "mbo",
    "hg": 4,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "1",
+     "assist": "Daouda Gueye",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "3",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "46",
+     "assist": "Ousmane Diouf",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "51",
+     "assist": "Demba Wade",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 5,
@@ -406,7 +856,30 @@
    "away": "thi",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "24",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Mbaye Sy",
+     "minute": "49",
+     "assist": "Moustapha Seck",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Moustapha Seck",
+     "minute": "52",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -415,7 +888,16 @@
    "away": "dak",
    "hg": 1,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "72",
+     "assist": "",
+     "type": "pen"
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -424,7 +906,23 @@
    "away": "kao",
    "hg": 0,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "kao",
+     "player": "Cheikh Ndao",
+     "minute": "22",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "57",
+     "assist": "Modou Diop",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -433,7 +931,23 @@
    "away": "thi",
    "hg": 2,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Saliou Gomis",
+     "minute": "47",
+     "assist": "Saliou Ba",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Mor Ba",
+     "minute": "64",
+     "assist": "Gora Sané",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -442,7 +956,44 @@
    "away": "mbo",
    "hg": 1,
    "ag": 4,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "56",
+     "assist": "Idy Keita",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "66",
+     "assist": "Samba Diagne",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "67",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Yaya Dione",
+     "minute": "68",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Idy Keita",
+     "minute": "85",
+     "assist": "Bocar Manga",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -451,7 +1002,16 @@
    "away": "thi",
    "hg": 0,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "thi",
+     "player": "Ousmane Gomis",
+     "minute": "64",
+     "assist": "Gora Diop",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -460,7 +1020,37 @@
    "away": "sai",
    "hg": 4,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "28",
+     "assist": "Daouda Gueye",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Lamine Gueye",
+     "minute": "66",
+     "assist": "Daouda Gueye",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Diaga Sow",
+     "minute": "71",
+     "assist": "Malick Niang",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Demba Wade",
+     "minute": "76",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -469,7 +1059,65 @@
    "away": "mbo",
    "hg": 4,
    "ag": 4,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Mor Ba",
+     "minute": "20",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Gomis",
+     "minute": "37",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "mbo",
+     "player": "Idy Keita",
+     "minute": "42",
+     "assist": "Bocar Manga",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Lamine Lô",
+     "minute": "48",
+     "assist": "Bocar Manga",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Idy Keita",
+     "minute": "58",
+     "assist": "Yaya Dione",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "75",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "77",
+     "assist": "Saliou Gomis",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Boubacar Ndiaye",
+     "minute": "85",
+     "assist": "Yaya Dione",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -478,7 +1126,23 @@
    "away": "kao",
    "hg": 2,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "67",
+     "assist": "Modou Fall",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Abdoulaye Sène",
+     "minute": "86",
+     "assist": "",
+     "type": "pen"
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -487,7 +1151,8 @@
    "away": "dak",
    "hg": 0,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": []
   },
   {
    "matchday": 8,
@@ -496,7 +1161,23 @@
    "away": "mbo",
    "hg": 1,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "thi",
+     "player": "Mbaye Sy",
+     "minute": "18",
+     "assist": "Massamba Dione",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Idy Keita",
+     "minute": "27",
+     "assist": "Demba Cissé",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -505,7 +1186,16 @@
    "away": "kao",
    "hg": 1,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "40",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -514,7 +1204,23 @@
    "away": "sai",
    "hg": 1,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "zig",
+     "player": "Aliou Coly",
+     "minute": "48",
+     "assist": "Abdoulaye Sène",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "72",
+     "assist": "",
+     "type": "pen"
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -523,7 +1229,37 @@
    "away": "mbo",
    "hg": 3,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "dak",
+     "player": "Mamadou Fall",
+     "minute": "47",
+     "assist": "Daouda Diagne",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Latyr Camara",
+     "minute": "60",
+     "assist": "Aliou Niang",
+     "type": ""
+    },
+    {
+     "team": "dak",
+     "player": "Latyr Camara",
+     "minute": "61",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "mbo",
+     "player": "Yaya Dione",
+     "minute": "73",
+     "assist": "Boubacar Ndiaye",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -532,7 +1268,23 @@
    "away": "kao",
    "hg": 1,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "thi",
+     "player": "Mbaye Sy",
+     "minute": "12",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Assane Camara",
+     "minute": "56",
+     "assist": "Amadou Camara",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -541,7 +1293,30 @@
    "away": "sai",
    "hg": 3,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Saliou Gomis",
+     "minute": "56",
+     "assist": "",
+     "type": "pen"
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "68",
+     "assist": "Cheikh Keita",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Ba",
+     "minute": "85",
+     "assist": "Saliou Gomis",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -550,7 +1325,23 @@
    "away": "tam",
    "hg": 1,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "zig",
+     "player": "Latyr Bassène",
+     "minute": "71",
+     "assist": "Samba Diagne",
+     "type": ""
+    },
+    {
+     "team": "tam",
+     "player": "Demba Wade",
+     "minute": "81",
+     "assist": "Diaga Sow",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 10,
@@ -559,7 +1350,30 @@
    "away": "kao",
    "hg": 2,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "mbo",
+     "player": "Boubacar Ndiaye",
+     "minute": "32",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "mbo",
+     "player": "Bocar Manga",
+     "minute": "44",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Cheikh Ndao",
+     "minute": "89",
+     "assist": "Demba Coly",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 10,
@@ -568,7 +1382,30 @@
    "away": "sai",
    "hg": 1,
    "ag": 2,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "sai",
+     "player": "Ousmane Ndao",
+     "minute": "49",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "sai",
+     "player": "Abdou Diouf",
+     "minute": "69",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "thi",
+     "player": "Mbaye Sy",
+     "minute": "82",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 10,
@@ -577,7 +1414,23 @@
    "away": "tam",
    "hg": 2,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "tou",
+     "player": "Tidiane Mbaye",
+     "minute": "25",
+     "assist": "Saliou Ba",
+     "type": ""
+    },
+    {
+     "team": "tou",
+     "player": "Saliou Gomis",
+     "minute": "44",
+     "assist": "Saliou Ba",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 10,
@@ -586,7 +1439,30 @@
    "away": "dak",
    "hg": 2,
    "ag": 1,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "dak",
+     "player": "Pape Niang",
+     "minute": "4",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Diaga Keita",
+     "minute": "32",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "zig",
+     "player": "Diaga Keita",
+     "minute": "42",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 11,
@@ -595,7 +1471,8 @@
    "away": "kao",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 11,
@@ -604,7 +1481,8 @@
    "away": "sai",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 11,
@@ -613,7 +1491,8 @@
    "away": "tam",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 11,
@@ -622,7 +1501,8 @@
    "away": "zig",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 12,
@@ -631,7 +1511,8 @@
    "away": "sai",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 12,
@@ -640,7 +1521,8 @@
    "away": "tam",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 12,
@@ -649,7 +1531,8 @@
    "away": "zig",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 12,
@@ -658,7 +1541,8 @@
    "away": "dak",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 13,
@@ -667,7 +1551,8 @@
    "away": "sai",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 13,
@@ -676,7 +1561,8 @@
    "away": "tam",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 13,
@@ -685,7 +1571,8 @@
    "away": "zig",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 13,
@@ -694,7 +1581,8 @@
    "away": "tou",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 14,
@@ -703,7 +1591,8 @@
    "away": "zig",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 14,
@@ -712,7 +1601,8 @@
    "away": "tou",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 14,
@@ -721,7 +1611,8 @@
    "away": "tam",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   },
   {
    "matchday": 14,
@@ -730,7 +1621,8 @@
    "away": "dak",
    "hg": null,
    "ag": null,
-   "played": false
+   "played": false,
+   "goals": []
   }
  ],
  "rank_history": {
@@ -848,6 +1740,7 @@
  "stats": {
   "played": 40,
   "goals": 114,
+  "goals_recorded": 114,
   "goals_per_match": 2.85,
   "home_wins_pct": 48,
   "draws_pct": 25,
@@ -965,7 +1858,641 @@
    "away": "tou",
    "hg": 4,
    "ag": 0,
-   "played": true
+   "played": true,
+   "goals": [
+    {
+     "team": "kao",
+     "player": "Demba Coly",
+     "minute": "49",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "66",
+     "assist": "Modou Diop",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Aliou Sagna",
+     "minute": "78",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "kao",
+     "player": "Assane Camara",
+     "minute": "82",
+     "assist": "Demba Coly",
+     "type": ""
+    }
+   ]
   }
- }
+ },
+ "scorers": [
+  {
+   "player": "Saliou Ba",
+   "team": "tou",
+   "goals": 8,
+   "pens": 0,
+   "assists": 3,
+   "rank": 1
+  },
+  {
+   "player": "Abdou Diouf",
+   "team": "sai",
+   "goals": 8,
+   "pens": 3,
+   "assists": 0,
+   "rank": 2
+  },
+  {
+   "player": "Lamine Lô",
+   "team": "mbo",
+   "goals": 6,
+   "pens": 0,
+   "assists": 0,
+   "rank": 3
+  },
+  {
+   "player": "Abdoulaye Sène",
+   "team": "zig",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 4
+  },
+  {
+   "player": "Diaga Sow",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 4
+  },
+  {
+   "player": "Lamine Gueye",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 4
+  },
+  {
+   "player": "Idy Keita",
+   "team": "mbo",
+   "goals": 5,
+   "pens": 0,
+   "assists": 2,
+   "rank": 7
+  },
+  {
+   "player": "Aliou Sagna",
+   "team": "kao",
+   "goals": 5,
+   "pens": 0,
+   "assists": 1,
+   "rank": 8
+  },
+  {
+   "player": "Mbaye Sy",
+   "team": "thi",
+   "goals": 5,
+   "pens": 0,
+   "assists": 0,
+   "rank": 9
+  },
+  {
+   "player": "Saliou Gomis",
+   "team": "tou",
+   "goals": 5,
+   "pens": 2,
+   "assists": 2,
+   "rank": 10
+  },
+  {
+   "player": "Demba Wade",
+   "team": "tam",
+   "goals": 4,
+   "pens": 0,
+   "assists": 2,
+   "rank": 11
+  },
+  {
+   "player": "Ablaye Lô",
+   "team": "dak",
+   "goals": 4,
+   "pens": 1,
+   "assists": 0,
+   "rank": 12
+  },
+  {
+   "player": "Mor Ba",
+   "team": "tou",
+   "goals": 4,
+   "pens": 1,
+   "assists": 0,
+   "rank": 12
+  },
+  {
+   "player": "Boubacar Ndiaye",
+   "team": "mbo",
+   "goals": 3,
+   "pens": 0,
+   "assists": 4,
+   "rank": 14
+  },
+  {
+   "player": "Latyr Bassène",
+   "team": "zig",
+   "goals": 3,
+   "pens": 0,
+   "assists": 1,
+   "rank": 15
+  },
+  {
+   "player": "Assane Camara",
+   "team": "kao",
+   "goals": 3,
+   "pens": 0,
+   "assists": 0,
+   "rank": 16
+  },
+  {
+   "player": "Diaga Keita",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 17
+  },
+  {
+   "player": "Ousmane Gomis",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 17
+  },
+  {
+   "player": "Pape Niang",
+   "team": "dak",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 17
+  },
+  {
+   "player": "Yaya Dione",
+   "team": "mbo",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 17
+  },
+  {
+   "player": "Aliou Coly",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 21
+  },
+  {
+   "player": "Cheikh Ndao",
+   "team": "kao",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 21
+  },
+  {
+   "player": "Gora Diop",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 21
+  },
+  {
+   "player": "Mamadou Fall",
+   "team": "dak",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 24
+  },
+  {
+   "player": "Ousmane Ndao",
+   "team": "sai",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 24
+  },
+  {
+   "player": "Demba Sagna",
+   "team": "sai",
+   "goals": 2,
+   "pens": 1,
+   "assists": 1,
+   "rank": 26
+  },
+  {
+   "player": "Latyr Camara",
+   "team": "dak",
+   "goals": 2,
+   "pens": 1,
+   "assists": 0,
+   "rank": 27
+  },
+  {
+   "player": "Bocar Manga",
+   "team": "mbo",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "rank": 28
+  },
+  {
+   "player": "Modou Diop",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "rank": 28
+  },
+  {
+   "player": "Daouda Diagne",
+   "team": "dak",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 30
+  },
+  {
+   "player": "Demba Coly",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 30
+  },
+  {
+   "player": "Massamba Dione",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 30
+  },
+  {
+   "player": "Samba Diagne",
+   "team": "zig",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 30
+  },
+  {
+   "player": "Tidiane Mbaye",
+   "team": "tou",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 30
+  },
+  {
+   "player": "Abdou Mbaye",
+   "team": "sai",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "rank": 35
+  },
+  {
+   "player": "Moustapha Seck",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "rank": 35
+  }
+ ],
+ "assisters": [
+  {
+   "player": "Boubacar Ndiaye",
+   "team": "mbo",
+   "goals": 3,
+   "pens": 0,
+   "assists": 4,
+   "rank": 1
+  },
+  {
+   "player": "Saliou Ba",
+   "team": "tou",
+   "goals": 8,
+   "pens": 0,
+   "assists": 3,
+   "rank": 2
+  },
+  {
+   "player": "Bocar Manga",
+   "team": "mbo",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "rank": 3
+  },
+  {
+   "player": "Modou Diop",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "rank": 3
+  },
+  {
+   "player": "Abdou Ba",
+   "team": "sai",
+   "goals": 0,
+   "pens": 0,
+   "assists": 3,
+   "rank": 5
+  },
+  {
+   "player": "Daouda Gueye",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 3,
+   "rank": 5
+  },
+  {
+   "player": "Idy Keita",
+   "team": "mbo",
+   "goals": 5,
+   "pens": 0,
+   "assists": 2,
+   "rank": 7
+  },
+  {
+   "player": "Saliou Gomis",
+   "team": "tou",
+   "goals": 5,
+   "pens": 2,
+   "assists": 2,
+   "rank": 7
+  },
+  {
+   "player": "Demba Wade",
+   "team": "tam",
+   "goals": 4,
+   "pens": 0,
+   "assists": 2,
+   "rank": 9
+  },
+  {
+   "player": "Diaga Keita",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 10
+  },
+  {
+   "player": "Ousmane Gomis",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 10
+  },
+  {
+   "player": "Pape Niang",
+   "team": "dak",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 10
+  },
+  {
+   "player": "Yaya Dione",
+   "team": "mbo",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "rank": 10
+  },
+  {
+   "player": "Daouda Diagne",
+   "team": "dak",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 14
+  },
+  {
+   "player": "Demba Coly",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 14
+  },
+  {
+   "player": "Massamba Dione",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 14
+  },
+  {
+   "player": "Samba Diagne",
+   "team": "zig",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 14
+  },
+  {
+   "player": "Tidiane Mbaye",
+   "team": "tou",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "rank": 14
+  },
+  {
+   "player": "Ismaïla Coly",
+   "team": "sai",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "rank": 19
+  },
+  {
+   "player": "Ousmane Diouf",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "rank": 19
+  },
+  {
+   "player": "Serigne Thiam",
+   "team": "thi",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "rank": 19
+  },
+  {
+   "player": "Abdoulaye Sène",
+   "team": "zig",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 22
+  },
+  {
+   "player": "Diaga Sow",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 22
+  },
+  {
+   "player": "Lamine Gueye",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "rank": 22
+  },
+  {
+   "player": "Aliou Sagna",
+   "team": "kao",
+   "goals": 5,
+   "pens": 0,
+   "assists": 1,
+   "rank": 25
+  },
+  {
+   "player": "Latyr Bassène",
+   "team": "zig",
+   "goals": 3,
+   "pens": 0,
+   "assists": 1,
+   "rank": 26
+  },
+  {
+   "player": "Aliou Coly",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 27
+  },
+  {
+   "player": "Cheikh Ndao",
+   "team": "kao",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 27
+  },
+  {
+   "player": "Demba Sagna",
+   "team": "sai",
+   "goals": 2,
+   "pens": 1,
+   "assists": 1,
+   "rank": 27
+  },
+  {
+   "player": "Gora Diop",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "rank": 27
+  },
+  {
+   "player": "Abdou Mbaye",
+   "team": "sai",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "rank": 31
+  },
+  {
+   "player": "Moustapha Seck",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "rank": 31
+  },
+  {
+   "player": "Aliou Niang",
+   "team": "dak",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Amadou Camara",
+   "team": "kao",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Cheikh Keita",
+   "team": "tou",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Demba Cissé",
+   "team": "mbo",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Gora Sané",
+   "team": "tou",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Malick Niang",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  },
+  {
+   "player": "Modou Fall",
+   "team": "zig",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "rank": 33
+  }
+ ]
 }

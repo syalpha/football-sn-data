@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "site" / "data.json"
 COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+MINUTE_RE = re.compile(r"^\d{1,3}(\+\d{1,2})?$")
+GOAL_TYPES = {"", "pen", "og"}  # normal, penalty, csc (contre son camp)
 
 
 class DataError(Exception):
@@ -93,6 +95,103 @@ def load_matches(teams, path=DATA / "matches.csv"):
     return matches
 
 
+def minute_key(minute):
+    if not minute:
+        return 999
+    base, _, extra = minute.partition("+")
+    return int(base) * 100 + (int(extra) if extra else 0)
+
+
+def load_goals(matches, path=DATA / "goals.csv"):
+    """Lit les buts (fichier optionnel). Colonnes : matchday,home,away,team,player,minute,assist,type.
+
+    `team` = équipe à laquelle le but est crédité. Pour un csc (`type=og`), `player` est
+    le joueur de l'équipe adverse. Les buts peuvent être partiels (jamais plus que le score).
+    """
+    path = Path(path)
+    if not path.exists():
+        return []
+    cols = ["matchday", "home", "away", "team", "player", "minute", "assist", "type"]
+    by_key = {(m["matchday"], m["home"], m["away"]): m for m in matches}
+    goals, counts = [], {}
+    for i, row in enumerate(read_csv(path, cols), start=2):
+        where = f"goals.csv ligne {i}"
+        try:
+            key = (int(row["matchday"]), row["home"], row["away"])
+        except ValueError:
+            raise DataError(f"{where}: journée invalide {row['matchday']!r}")
+        m = by_key.get(key)
+        if m is None:
+            raise DataError(f"{where}: aucun match {key[1]}-{key[2]} à la journée {key[0]}")
+        if not m["played"]:
+            raise DataError(f"{where}: le match {key[1]}-{key[2]} (J{key[0]}) n'a pas encore de score")
+        if row["team"] not in (m["home"], m["away"]):
+            raise DataError(f"{where}: l'équipe {row['team']!r} ne joue pas ce match")
+        if not row["player"]:
+            raise DataError(f"{where}: nom du buteur manquant")
+        if row["type"] not in GOAL_TYPES:
+            raise DataError(f"{where}: type invalide {row['type']!r} (vide, pen ou og)")
+        if row["minute"] and not MINUTE_RE.match(row["minute"]):
+            raise DataError(f"{where}: minute invalide {row['minute']!r} (ex. 23 ou 90+2)")
+        if row["assist"] and row["type"]:
+            raise DataError(f"{where}: pas de passeur sur un penalty ou un csc")
+        if row["assist"] and row["assist"] == row["player"]:
+            raise DataError(f"{where}: le passeur ne peut pas être le buteur")
+        counts[(key, row["team"])] = counts.get((key, row["team"]), 0) + 1
+        goals.append({"matchday": key[0], "home": key[1], "away": key[2], "team": row["team"],
+                      "player": row["player"], "minute": row["minute"],
+                      "assist": row["assist"], "type": row["type"]})
+    for (key, team), n in counts.items():
+        m = by_key[key]
+        allowed = m["hg"] if team == m["home"] else m["ag"]
+        if n > allowed:
+            raise DataError(f"goals.csv: {n} buts renseignés pour {team} dans {key[1]}-{key[2]} (J{key[0]}) "
+                            f"mais le score n'en compte que {allowed}")
+    return goals
+
+
+def attach_goals(matches, goals):
+    """Ajoute à chaque match la liste de ses buts, triée par minute."""
+    index = {}
+    for g in goals:
+        index.setdefault((g["matchday"], g["home"], g["away"]), []).append(g)
+    for m in matches:
+        evs = sorted(index.get((m["matchday"], m["home"], m["away"]), []), key=lambda g: minute_key(g["minute"]))
+        m["goals"] = [{k: g[k] for k in ("team", "player", "minute", "assist", "type")} for g in evs]
+
+
+def rank_by(items, key):
+    """Rang « compétition » : les ex æquo partagent le même rang."""
+    items = sorted((dict(it) for it in items), key=key)  # copies : un joueur peut figurer dans 2 classements
+    prev, rank = None, 0
+    for pos, it in enumerate(items, start=1):
+        k = key(it)[:-1]  # le dernier élément du tuple est le nom : simple départage d'affichage
+        if k != prev:
+            rank, prev = pos, k
+        it["rank"] = rank
+    return items
+
+
+def compute_scorers(goals):
+    players = {}
+
+    def get(team, name):
+        return players.setdefault((team, name), {"player": name, "team": team, "goals": 0, "pens": 0, "assists": 0})
+
+    for g in goals:
+        if g["type"] != "og":
+            p = get(g["team"], g["player"])
+            p["goals"] += 1
+            p["pens"] += g["type"] == "pen"
+        if g["assist"]:
+            get(g["team"], g["assist"])["assists"] += 1
+    scorers = rank_by([p for p in players.values() if p["goals"]],
+                      lambda p: (-p["goals"], p["pens"], -p["assists"], p["player"]))
+    assisters = rank_by([p for p in players.values() if p["assists"]],
+                        lambda p: (-p["assists"], -p["goals"], p["player"]))
+    return scorers, assisters
+
+
 def empty_row(team):
     return {"team": team, "p": 0, "w": 0, "d": 0, "l": 0, "gf": 0, "ga": 0, "gd": 0, "pts": 0, "form": []}
 
@@ -129,9 +228,9 @@ def rank_history(teams, matches):
     return {"matchdays": played_mds, "ranks": history}
 
 
-def compute_stats(teams, matches, standings):
+def compute_stats(teams, matches, standings, goals=()):
     played = [m for m in matches if m["played"]]
-    goals = sum(m["hg"] + m["ag"] for m in played)
+    total_goals = sum(m["hg"] + m["ag"] for m in played)
     per_md = {}
     for m in played:
         d = per_md.setdefault(m["matchday"], {"matchday": m["matchday"], "goals": 0, "matches": 0})
@@ -141,8 +240,9 @@ def compute_stats(teams, matches, standings):
     n = len(played)
     return {
         "played": n,
-        "goals": goals,
-        "goals_per_match": round(goals / n, 2) if n else 0,
+        "goals": total_goals,
+        "goals_recorded": len(goals),
+        "goals_per_match": round(total_goals / n, 2) if n else 0,
         "home_wins_pct": round(100 * sum(m["hg"] > m["ag"] for m in played) / n) if n else 0,
         "draws_pct": round(100 * sum(m["hg"] == m["ag"] for m in played) / n) if n else 0,
         "away_wins_pct": round(100 * sum(m["hg"] < m["ag"] for m in played) / n) if n else 0,
@@ -155,9 +255,13 @@ def compute_stats(teams, matches, standings):
     }
 
 
-def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta_path=DATA / "meta.json"):
+def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta_path=DATA / "meta.json",
+          goals_path=DATA / "goals.csv"):
     teams = load_teams(teams_path)
     matches = load_matches(teams, matches_path)
+    goals = load_goals(matches, goals_path)
+    attach_goals(matches, goals)
+    scorers, assisters = compute_scorers(goals)
     meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))
     standings = compute_standings(teams, matches)
     played_mds = [m["matchday"] for m in matches if m["played"]]
@@ -176,7 +280,9 @@ def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta
         "standings": standings,
         "matches": matches,
         "rank_history": rank_history(teams, matches),
-        "stats": compute_stats(teams, matches, standings),
+        "stats": compute_stats(teams, matches, standings, goals),
+        "scorers": scorers,
+        "assisters": assisters,
     }
 
 
@@ -189,7 +295,8 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     s = out["stats"]
-    print(f"OK : {len(out['teams'])} équipes, {s['played']}/{len(out['matches'])} matchs joués -> {OUT.relative_to(ROOT)}")
+    print(f"OK : {len(out['teams'])} équipes, {s['played']}/{len(out['matches'])} matchs joués, "
+          f"{s['goals_recorded']}/{s['goals']} buts détaillés -> {OUT.relative_to(ROOT)}")
     return 0
 
 

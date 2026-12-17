@@ -70,40 +70,74 @@ function renderTable() {
     el("p", { class: "note" }, "Départage : points, différence de buts, buts marqués, puis ordre alphabétique. J = joués, G/N/P = gagnés/nuls/perdus, BP/BC = buts pour/contre."));
 }
 
-/* Export 1080×1350 pour Instagram / TikTok / X. */
-function exportTablePng() {
+/* Exports 1080×1350 pour Instagram / TikTok / X. */
+const SIGN = () => (D.meta.demo ? "DONNÉES DE DÉMONSTRATION (fictives)" : "Source : Football SN Data");
+
+function drawFrame(title, subtitle) {
   const W = 1080, H = 1350, pad = 60;
   const c = Object.assign(document.createElement("canvas"), { width: W, height: H });
   const g = c.getContext("2d");
   g.fillStyle = "#0b1a12"; g.fillRect(0, 0, W, H);
   g.fillStyle = "#3ccb7a"; g.fillRect(0, 0, W, 14);
-  g.fillStyle = "#ffffff"; g.font = "700 54px system-ui, sans-serif"; g.textBaseline = "alphabetic";
-  g.fillText(D.meta.competition, pad, 120, W - 2 * pad);
-  g.fillStyle = "#9db0a3"; g.font = "32px system-ui, sans-serif";
-  g.fillText(`${D.meta.season} · après la J${D.meta.current_matchday}`, pad, 170, W - 2 * pad);
-  const n = D.standings.length, top = 230, rowH = Math.min(120, (H - top - 150) / n);
-  g.font = "600 24px system-ui, sans-serif"; g.fillStyle = "#9db0a3";
-  [["J", 700], ["Diff", 800], ["Pts", 960]].forEach(([t, x]) => { g.textAlign = "right"; g.fillText(t, x, top - 14); });
-  D.standings.forEach((r, i) => {
-    const y = top + i * rowH, mid = y + rowH / 2 + 12;
-    g.fillStyle = i % 2 ? "#10241a" : "#0e2016"; g.fillRect(pad - 20, y, W - 2 * pad + 40, rowH);
-    g.fillStyle = D.teams[r.team].color; g.fillRect(pad - 20, y, 8, rowH);
-    g.textAlign = "left"; g.fillStyle = "#9db0a3"; g.font = "600 34px system-ui, sans-serif"; g.fillText(String(r.rank), pad, mid);
-    g.fillStyle = "#ffffff"; g.font = "600 38px system-ui, sans-serif"; g.fillText(D.teams[r.team].name, pad + 70, mid, 480);
-    g.textAlign = "right"; g.fillStyle = "#c9d6cd"; g.font = "34px system-ui, sans-serif";
-    g.fillText(String(r.p), 700, mid); g.fillText(signed(r.gd), 800, mid);
-    g.fillStyle = "#3ccb7a"; g.font = "700 42px system-ui, sans-serif"; g.fillText(String(r.pts), 960, mid);
-  });
-  g.textAlign = "left"; g.fillStyle = "#9db0a3"; g.font = "26px system-ui, sans-serif";
-  g.fillText(D.meta.demo ? "DONNÉES DE DÉMONSTRATION (fictives)" : "Source : Football SN Data", pad, H - 50);
-  c.toBlob((blob) => {
-    const a = el("a", { href: URL.createObjectURL(blob), download: `classement-J${D.meta.current_matchday}.png` });
+  g.textBaseline = "alphabetic"; g.textAlign = "left";
+  g.fillStyle = "#ffffff"; g.font = "700 54px system-ui, sans-serif"; g.fillText(title, pad, 120, W - 2 * pad);
+  g.fillStyle = "#9db0a3"; g.font = "32px system-ui, sans-serif"; g.fillText(subtitle, pad, 170, W - 2 * pad);
+  g.fillStyle = "#9db0a3"; g.font = "26px system-ui, sans-serif"; g.fillText(SIGN(), pad, H - 50);
+  return { c, g, W, H, pad };
+}
+
+function savePng(canvas, filename) {
+  canvas.toBlob((blob) => {
+    const a = el("a", { href: URL.createObjectURL(blob), download: filename });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }, "image/png");
 }
 
+/* rows : [{ rank, label, sub, color, cols: [texte, ...] }], colHeads : [{ text, x }] */
+function drawRows({ g, W, H, pad }, rows, colHeads, opts = {}) {
+  const top = 230, rowH = Math.min(opts.maxRow || 120, (H - top - 150) / rows.length);
+  g.font = "600 24px system-ui, sans-serif"; g.fillStyle = "#9db0a3"; g.textAlign = "right";
+  colHeads.forEach((h) => g.fillText(h.text, h.x, top - 14));
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, mid = y + rowH / 2 + (r.sub ? 2 : 12);
+    g.fillStyle = i % 2 ? "#10241a" : "#0e2016"; g.fillRect(pad - 20, y, W - 2 * pad + 40, rowH);
+    g.fillStyle = r.color; g.fillRect(pad - 20, y, 8, rowH);
+    g.textAlign = "left"; g.fillStyle = "#9db0a3"; g.font = "600 34px system-ui, sans-serif"; g.fillText(String(r.rank), pad, mid);
+    g.fillStyle = "#ffffff"; g.font = "600 38px system-ui, sans-serif"; g.fillText(r.label, pad + 70, mid, 470);
+    if (r.sub) { g.fillStyle = "#9db0a3"; g.font = "26px system-ui, sans-serif"; g.fillText(r.sub, pad + 70, mid + 34, 470); }
+    g.textAlign = "right";
+    r.cols.forEach((t, k) => {
+      g.fillStyle = k === r.cols.length - 1 ? "#3ccb7a" : "#c9d6cd";
+      g.font = k === r.cols.length - 1 ? "700 42px system-ui, sans-serif" : "34px system-ui, sans-serif";
+      g.fillText(t, colHeads[k].x, y + rowH / 2 + 12);
+    });
+  });
+}
+
+function exportTablePng() {
+  const f = drawFrame(D.meta.competition, `${D.meta.season} · après la J${D.meta.current_matchday}`);
+  drawRows(f, D.standings.map((r) => ({
+    rank: r.rank, label: D.teams[r.team].name, color: D.teams[r.team].color, cols: [String(r.p), signed(r.gd), String(r.pts)],
+  })), [{ text: "J", x: 700 }, { text: "Diff", x: 800 }, { text: "Pts", x: 960 }]);
+  savePng(f.c, `classement-J${D.meta.current_matchday}.png`);
+}
+
+function exportScorersPng(list, teamName) {
+  const f = drawFrame("Meilleurs buteurs", `${D.meta.competition} · ${teamName || "toutes les équipes"} · après la J${D.meta.current_matchday}`);
+  drawRows(f, list.slice(0, 10).map((p) => ({
+    rank: p.rank, label: p.player, sub: D.teams[p.team].name, color: D.teams[p.team].color,
+    cols: [String(p.assists), String(p.goals)],
+  })), [{ text: "Passes", x: 800 }, { text: "Buts", x: 960 }], { maxRow: 110 });
+  savePng(f.c, `buteurs-J${D.meta.current_matchday}.png`);
+}
+
 /* ---------- Journées ---------- */
+function goalLabel(g) {
+  const min = g.minute ? `${g.minute}' ` : "";
+  return `${min}${g.player}${g.type === "pen" ? " (pen.)" : g.type === "og" ? " (csc)" : ""}`;
+}
+
 function matchItem(m, highlight) {
   const score = m.played
     ? el("span", { class: "score" }, `${m.hg} – ${m.ag}`)
@@ -112,7 +146,10 @@ function matchItem(m, highlight) {
     el("span", { class: "date" }, fmtDate(m.date)),
     el("span", { class: "home" }, highlight === m.home ? el("strong", {}, D.teams[m.home].name) : D.teams[m.home].name),
     score,
-    el("span", { class: "away" }, highlight === m.away ? el("strong", {}, D.teams[m.away].name) : D.teams[m.away].name));
+    el("span", { class: "away" }, highlight === m.away ? el("strong", {}, D.teams[m.away].name) : D.teams[m.away].name),
+    m.goals && m.goals.length > 0 && el("div", { class: "events" },
+      el("div", { class: "h" }, m.goals.filter((g) => g.team === m.home).map((g) => el("span", {}, goalLabel(g)))),
+      el("div", { class: "a" }, m.goals.filter((g) => g.team === m.away).map((g) => el("span", {}, goalLabel(g))))));
 }
 
 function renderMatchday() {
@@ -170,6 +207,67 @@ function rankChart() {
   return s;
 }
 
+/* ---------- Buteurs ---------- */
+function playerTable(list, cols) {
+  return el("div", { class: "card table-wrap" }, el("table", {},
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "#"), el("th", { scope: "col" }, "Joueur"),
+      cols.map((c) => el("th", { scope: "col", class: "num" }, c.label)))),
+    el("tbody", {}, list.map((p) => el("tr", {},
+      el("td", {}, p.rank),
+      el("td", { class: "player" },
+        el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), p.player),
+        el("div", { class: "small" }, D.teams[p.team].name)),
+      cols.map((c) => el("td", { class: c.main ? "num pts" : "num" }, c.get(p))))))));
+}
+
+/* Rangs recalculés dans une sélection (filtre par équipe). Même règle que build.py : ex æquo = même rang. */
+function rerank(list, keyOf) {
+  let prev = null, rank = 0;
+  return list.map((p, i) => {
+    const k = keyOf(p).join("|");
+    if (k !== prev) { rank = i + 1; prev = k; }
+    return { ...p, rank };
+  });
+}
+
+function renderScorers() {
+  const root = document.getElementById("view-scorers");
+  const st = D.stats;
+  if (D.scorers.length === 0) {
+    root.replaceChildren(el("h2", {}, "Buteurs"),
+      el("p", { class: "empty" }, "Aucun but détaillé pour l'instant. Ajoutez vos lignes dans data/goals.csv (voir le README), puis relancez scripts/build.py."));
+    return;
+  }
+  const select = el("select", { "aria-label": "Filtrer par équipe" }, el("option", { value: "" }, "Toutes les équipes"),
+    D.standings.map((r) => el("option", { value: r.team }, D.teams[r.team].name)));
+  const out = el("div");
+  const pct = st.goals ? Math.round((100 * st.goals_recorded) / st.goals) : 0;
+  const draw = () => {
+    const team = select.value;
+    const keep = (p) => !team || p.team === team;
+    const scorers = rerank(D.scorers.filter(keep), (p) => [p.goals, p.pens, p.assists]);
+    const assisters = rerank(D.assisters.filter(keep), (p) => [p.assists, p.goals]);
+    const name = team ? D.teams[team].name : "";
+    out.replaceChildren(
+      el("div", { class: "toolbar" }, el("h2", {}, "Classement des buteurs"),
+        el("button", { class: "btn", type: "button", onclick: () => exportScorersPng(scorers, name) }, "Exporter le top 10 (PNG)")),
+      playerTable(scorers.slice(0, 20), [
+        { label: "Buts", main: true, get: (p) => p.goals },
+        { label: "Pen.", get: (p) => p.pens },
+        { label: "Passes", get: (p) => p.assists }]),
+      el("h2", {}, "Classement des passeurs"),
+      assisters.length ? playerTable(assisters.slice(0, 10), [
+        { label: "Passes", main: true, get: (p) => p.assists },
+        { label: "Buts", get: (p) => p.goals }]) : el("p", { class: "empty" }, "Aucune passe décisive renseignée."));
+  };
+  select.addEventListener("change", draw);
+  root.replaceChildren(
+    el("div", { class: "toolbar" }, el("h2", {}, "Buteurs"), select),
+    el("p", { class: "note coverage" }, `Buts détaillés : ${st.goals_recorded} sur ${st.goals} (${pct} %). Les contre son camp sont comptés pour l'équipe, pas pour le joueur.`),
+    out);
+  draw();
+}
+
 /* ---------- Stats ---------- */
 function rankList(items, unit) {
   return el("ol", { class: "rank" }, items.map((i) =>
@@ -194,6 +292,18 @@ function renderStats() {
 }
 
 /* ---------- Équipes ---------- */
+function squadCard(id) {
+  const byName = new Map();
+  for (const p of [...D.scorers, ...D.assisters].filter((x) => x.team === id)) byName.set(p.player, p);
+  const list = [...byName.values()].sort((a, b) => b.goals - a.goals || b.assists - a.assists || a.player.localeCompare(b.player, "fr"));
+  if (list.length === 0) return null;
+  return el("div", {}, el("h2", {}, "Buteurs et passeurs"),
+    el("div", { class: "card table-wrap" }, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Joueur"), el("th", { scope: "col", class: "num" }, "Buts"), el("th", { scope: "col", class: "num" }, "Passes"))),
+      el("tbody", {}, list.map((p) => el("tr", {}, el("td", { class: "player" }, p.player), el("td", { class: "num pts" }, p.goals), el("td", { class: "num" }, p.assists)))))),
+    el("h2", {}, "Matchs"));
+}
+
 function renderTeam() {
   const root = document.getElementById("view-team");
   const select = el("select", { "aria-label": "Équipe" },
@@ -208,6 +318,7 @@ function renderTeam() {
       el("div", { class: "kpis" }, kpi(r.pts, "points"), kpi(`${r.w}-${r.d}-${r.l}`, "G-N-P"),
         kpi(`${r.gf}:${r.ga}`, "buts pour : contre"), kpi(signed(r.gd), "différence de buts")),
       el("p", {}, "Forme récente : ", formBadges(r.form)),
+      squadCard(id),
       el("div", { class: "card" }, el("ul", { class: "matches" }, ms.map((m) => matchItem(m, id)))));
   };
   select.addEventListener("change", draw);
@@ -241,7 +352,7 @@ async function main() {
     document.getElementById("demo-banner").hidden = !D.meta.demo;
     document.getElementById("generated").textContent = `Mis à jour le ${D.meta.generated}.`;
     document.title = `${D.meta.competition} — Football SN Data`;
-    renderTable(); renderMatchday(); renderStats(); renderTeam(); setupTabs();
+    renderTable(); renderMatchday(); renderScorers(); renderStats(); renderTeam(); setupTabs();
   } catch (e) {
     const box = document.getElementById("error");
     box.textContent = `Impossible de charger les données : ${e.message}. Lancez « python3 scripts/build.py » puis servez le dossier site/ (ex. python3 -m http.server -d site).`;
