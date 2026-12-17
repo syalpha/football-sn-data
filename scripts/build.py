@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = ROOT / "site" / "data.json"
 COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+ID_RE = re.compile(r"^[a-z0-9_-]+$")  # sert dans les liens (#joueur=..., #compare=a~b)
 MINUTE_RE = re.compile(r"^\d{1,3}(\+\d{1,2})?$")
 GOAL_TYPES = {"", "pen", "og"}  # normal, penalty, csc (contre son camp)
 
@@ -40,7 +41,9 @@ def read_csv(path, required):
 def load_teams(path=DATA / "teams.csv"):
     teams = {}
     for i, row in enumerate(read_csv(path, ["id", "name", "short", "city", "color"]), start=2):
-        if not row["id"] or row["id"] in teams:
+        if not ID_RE.match(row["id"]):
+            raise DataError(f"teams.csv ligne {i}: id invalide {row['id']!r} (minuscules, chiffres, - et _ uniquement)")
+        if row["id"] in teams:
             raise DataError(f"teams.csv ligne {i}: id vide ou en double ({row['id']!r})")
         if not COLOR_RE.match(row["color"]):
             raise DataError(f"teams.csv ligne {i}: couleur invalide {row['color']!r} (attendu #rrggbb)")
@@ -328,6 +331,62 @@ def rank_history(teams, matches):
     return {"matchdays": played_mds, "ranks": history}
 
 
+def best_streak(flags):
+    best = run = 0
+    for ok in flags:
+        run = run + 1 if ok else 0
+        best = max(best, run)
+    return best
+
+
+def compute_team_stats(teams, matches, standings, players):
+    """Indicateurs par équipe pour la comparaison : moyennes, domicile/extérieur, séries, meilleur buteur."""
+    row = {r["team"]: r for r in standings}
+    top_scorer = {}
+    for p in players:  # `players` est trié par buts décroissants : le premier de chaque équipe est son meilleur buteur
+        if p["goals"] > 0 and p["team"] not in top_scorer:
+            top_scorer[p["team"]] = {"id": p["id"], "player": p["player"], "goals": p["goals"]}
+    out = {}
+    for t in teams:
+        games = sorted((m for m in matches if m["played"] and t in (m["home"], m["away"])),
+                       key=lambda m: (m["matchday"], m["date"]))
+        side = {"home": {"p": 0, "pts": 0, "gf": 0, "ga": 0}, "away": {"p": 0, "pts": 0, "gf": 0, "ga": 0}}
+        clean = failed = 0
+        biggest = None
+        results = []
+        for m in games:
+            venue = "home" if m["home"] == t else "away"
+            gf, ga = (m["hg"], m["ag"]) if venue == "home" else (m["ag"], m["hg"])
+            pts = 3 if gf > ga else 1 if gf == ga else 0
+            sd = side[venue]
+            sd["p"] += 1
+            sd["pts"] += pts
+            sd["gf"] += gf
+            sd["ga"] += ga
+            clean += ga == 0
+            failed += gf == 0
+            results.append((gf, ga))
+            if gf > ga and (biggest is None or (gf - ga, gf) > biggest[0]):
+                opp = m["away"] if venue == "home" else m["home"]
+                biggest = ((gf - ga, gf), {"matchday": m["matchday"], "opponent": opp, "venue": venue, "score": f"{gf}-{ga}"})
+        r = row[t]
+        n = r["p"]
+        out[t] = {
+            "rank": r["rank"], "p": n, "w": r["w"], "d": r["d"], "l": r["l"], "gf": r["gf"], "ga": r["ga"],
+            "gd": r["gd"], "pts": r["pts"], "form": r["form"],
+            "ppm": round(r["pts"] / n, 2) if n else 0,
+            "gf_pm": round(r["gf"] / n, 2) if n else 0,
+            "ga_pm": round(r["ga"] / n, 2) if n else 0,
+            "clean_sheets": clean, "failed_to_score": failed,
+            "home": side["home"], "away": side["away"],
+            "unbeaten_streak": best_streak(gf >= ga for gf, ga in results),
+            "win_streak": best_streak(gf > ga for gf, ga in results),
+            "biggest_win": biggest[1] if biggest else None,
+            "top_scorer": top_scorer.get(t),
+        }
+    return out
+
+
 def compute_stats(teams, matches, standings, goals=()):
     played = [m for m in matches if m["played"]]
     total_goals = sum(m["hg"] + m["ag"] for m in played)
@@ -385,6 +444,7 @@ def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta
         "scorers": scorers,
         "assisters": assisters,
         "players": players,
+        "team_stats": compute_team_stats(teams, matches, standings, players),
     }
 
 

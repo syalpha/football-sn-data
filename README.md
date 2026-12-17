@@ -9,6 +9,7 @@ Site de classements, résultats et statistiques du football sénégalais, alimen
 - **Journées** : résultats et calendrier, avec les buteurs et les minutes sous chaque score.
 - **Buteurs** : classement des buteurs et des passeurs, filtre par équipe, **export PNG du top 10** pour les réseaux.
 - **Joueurs** : recherche (sans tenir compte des accents ni de la casse) et filtre par équipe, puis une **page par joueur** : buts, passes, penalties, matchs avec un but, meilleure série, graphique des buts par match, journal détaillé (adversaire, score, minute, passeur), rang chez les buteurs et les passeurs, et **export PNG de la fiche**. Chaque page a un lien partageable de la forme `…/#joueur=tou-saliou-ba`. Les noms de joueurs sont cliquables partout dans le site.
+- **Comparer** : choisissez deux équipes pour un face-à-face (classement, points, buts, moyennes par match, matchs sans encaisser, domicile et extérieur, séries), la forme, le meilleur buteur, les **confrontations directes** (bilan et matchs), l'évolution de leur classement et un **export PNG**. Le lien est partageable : `…/#compare=tou~sai`. Un lien « Comparer avec une autre équipe » figure aussi sur chaque fiche équipe.
 - **Stats** : buts par match, domicile/nul/extérieur, meilleures attaques et défenses, buts par journée, évolution du classement.
 - **Équipes** : fiche de chaque club avec ses buteurs et passeurs, et son historique de matchs.
 - Mobile d'abord, mode sombre automatique, aucune dépendance (Python standard + JavaScript pur, graphiques en SVG).
@@ -24,7 +25,7 @@ python3 -m unittest discover -s tests
 ## Passer aux vraies données
 
 1. **`data/meta.json`** : nom de la compétition, saison, `"demo": false`, et la source de vos données.
-2. **`data/teams.csv`** : `id,name,short,city,color` (`id` court et unique, `color` au format `#rrggbb`).
+2. **`data/teams.csv`** : `id,name,short,city,color` (`id` court et unique, en minuscules, chiffres, `-` ou `_` uniquement car il sert dans les liens ; `color` au format `#rrggbb`).
 3. **`data/matches.csv`** : `matchday,date,home,away,home_goals,away_goals`.
    - `date` au format `AAAA-MM-JJ`, `home` et `away` sont des `id` de `teams.csv`.
    - Pour un match à venir, laissez les deux scores vides.
@@ -58,4 +59,4 @@ docs_calendrier_editorial.md   plan de contenu sur 90 jours
 ```
 
 ## Idées de suite
-Minutes jouées et buts par 90 minutes, transferts entre équipes, comparaison de deux joueurs, comparaison de deux équipes, chatbot WhatsApp (français/wolof), newsletter hebdomadaire générée à partir de `data.json`.
+Minutes jouées et buts par 90 minutes, transferts entre équipes, comparaison de deux joueurs, chatbot WhatsApp (français/wolof), newsletter hebdomadaire générée à partir de `data.json`.

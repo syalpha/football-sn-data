@@ -218,6 +218,61 @@ class NameSpellingTest(unittest.TestCase):
         self.assertEqual(len(goals), 2)
 
 
+class TeamStatsTest(unittest.TestCase):
+    MS = [m(1, "a", "b", 3, 0, "2026-01-01"), m(2, "c", "a", 1, 1, "2026-01-08"), m(3, "a", "c", 0, 2, "2026-01-15"),
+          m(4, "b", "a", 0, 4, "2026-01-22"), m(5, "a", "b", None, None, "2026-01-29")]
+
+    def stats(self, goals=()):
+        standings = build.compute_standings(TEAMS, self.MS)
+        scorers, assisters = build.compute_scorers(list(goals))
+        players = build.compute_players(TEAMS, self.MS, list(goals), scorers, assisters)
+        return build.compute_team_stats(TEAMS, self.MS, standings, players)
+
+    def test_averages_sides_and_clean_sheets(self):
+        a = self.stats()["a"]
+        self.assertEqual((a["p"], a["pts"], a["gf"], a["ga"]), (4, 7, 8, 3))
+        self.assertEqual((a["ppm"], a["gf_pm"], a["ga_pm"]), (1.75, 2.0, 0.75))
+        self.assertEqual((a["home"]["p"], a["home"]["pts"], a["home"]["gf"], a["home"]["ga"]), (2, 3, 3, 2))
+        self.assertEqual((a["away"]["p"], a["away"]["pts"], a["away"]["gf"], a["away"]["ga"]), (2, 4, 5, 1))
+        self.assertEqual((a["clean_sheets"], a["failed_to_score"]), (2, 1))
+
+    def test_streaks_ignore_unplayed_matches(self):
+        a = self.stats()["a"]
+        # a : V, N, D, V -> invaincu 2 d'affilée (V, N), victoires d'affilée 1
+        self.assertEqual((a["unbeaten_streak"], a["win_streak"]), (2, 1))
+
+    def test_biggest_win(self):
+        bw = self.stats()["a"]["biggest_win"]
+        self.assertEqual((bw["matchday"], bw["opponent"], bw["venue"], bw["score"]), (4, "b", "away", "4-0"))
+        self.assertIsNone(self.stats()["b"]["biggest_win"])
+
+    def test_top_scorer_and_team_without_match(self):
+        ts = self.stats([g("a", "Moussa"), g("a", "Moussa", md=4, home="b", away="a"), g("a", "Pape")])
+        self.assertEqual((ts["a"]["top_scorer"]["player"], ts["a"]["top_scorer"]["goals"]), ("Moussa", 2))
+        self.assertIsNone(ts["b"]["top_scorer"])
+        empty = build.compute_team_stats(TEAMS, [m(1, "a", "b", None, None)], build.compute_standings(TEAMS, []), [])
+        self.assertEqual((empty["c"]["ppm"], empty["c"]["unbeaten_streak"], empty["c"]["biggest_win"]), (0, 0, None))
+
+
+class TeamIdTest(unittest.TestCase):
+    def write(self, ident):
+        import csv
+        d = tempfile.mkdtemp()
+        p = Path(d) / "teams.csv"
+        with open(p, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["id", "name", "short", "city", "color"])
+            w.writerow([ident, "A", "A", "X", "#111111"])
+            w.writerow(["b", "B", "B", "Y", "#222222"])
+        return p
+
+    def test_valid_and_invalid_ids(self):
+        self.assertEqual(set(build.load_teams(self.write("dak_1-a"))), {"dak_1-a", "b"})
+        for bad in ("Dak", "d~k", "d k", "d,k", "é"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(build.DataError, "id invalide"):
+                build.load_teams(self.write(bad))
+
+
 class FullBuildTest(unittest.TestCase):
     def test_repo_data_builds(self):
         out = build.build()

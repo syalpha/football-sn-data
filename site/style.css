@@ -77,4 +77,28 @@ a.back:hover { text-decoration: underline; }
 h2:focus { outline: none; }
 .toolbar .team { font-weight: 600; }
 td.wrap { white-space: normal; min-width: 120px; }
+.dot.big { width: 16px; height: 16px; }
+.vs { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .8rem; }
+.cmp-pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 12px; }
+.cmp-pick select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.cmp-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin: 4px 0 12px; }
+.cmp-team { display: flex; flex-direction: column; gap: 2px; }
+.cmp-team.a { align-items: flex-start; } .cmp-team.b { align-items: flex-end; text-align: right; }
+.cmp-team b { font-size: 1.05rem; line-height: 1.2; }
+.cmp-row { display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.cmp-row:last-child { border-bottom: 0; }
+.cmp-val { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.cmp-val.a { text-align: left; } .cmp-val.b { text-align: right; }
+.cmp-val.win { font-weight: 800; color: var(--accent); }
+.cmp-label { text-align: center; font-size: .82rem; color: var(--muted); }
+.cmp-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 3px; }
+.cmp-bars .half { height: 8px; background: var(--bg); display: flex; }
+.cmp-bars .half.l { justify-content: flex-end; border-radius: 4px 0 0 4px; } .cmp-bars .half.r { justify-content: flex-start; border-radius: 0 4px 4px 0; }
+.cmp-bars i { display: block; height: 100%; border-radius: inherit; }
+.cmp-extra { margin-top: 8px; }
+.cmp-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.cmp-row3:last-child { border-bottom: 0; }
+.cmp-row3 > span:first-child { text-align: left; } .cmp-row3 > span:last-child { text-align: right; }
+.cmp-row3 .badges { gap: 2px; } .cmp-row3 .badge { width: 17px; height: 17px; font-size: .62rem; }
+.cmp-row3 > span:last-child .badges { justify-content: flex-end; }
 [hidden] { display: none !important; }
