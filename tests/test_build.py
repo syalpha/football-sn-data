@@ -280,6 +280,16 @@ class FullBuildTest(unittest.TestCase):
         self.assertEqual(sum(r["pts"] for r in out["standings"]) > 0, out["stats"]["played"] > 0)
         self.assertEqual(sum(r["gf"] for r in out["standings"]), sum(r["ga"] for r in out["standings"]))
 
+    def test_extra_sources_are_exposed_and_malformed_ones_dropped(self):
+        d = Path(tempfile.mkdtemp())
+        for f in ("teams.csv", "matches.csv", "goals.csv"):
+            (d / f).write_text((build.DATA / f).read_text(encoding="utf-8"), encoding="utf-8")
+        meta = {"competition": "C", "season": "S", "demo": False,
+                "extra_sources": [{"label": "Journée 6 : un journal", "url": "https://exemple.org/a"}, {"url": "x"}, "texte"]}
+        (d / "meta.json").write_text(__import__("json").dumps(meta), encoding="utf-8")
+        out = build.build(d / "teams.csv", d / "matches.csv", d / "meta.json", d / "goals.csv")
+        self.assertEqual(out["meta"]["extra_sources"], [{"label": "Journée 6 : un journal", "url": "https://exemple.org/a"}])
+
 
 if __name__ == "__main__":
     unittest.main()

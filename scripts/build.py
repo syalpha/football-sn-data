@@ -435,6 +435,8 @@ def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta
             "source": meta.get("source", ""),
             "source_url": meta.get("source_url", ""),
             "source_updated": meta.get("source_updated", ""),
+            "extra_sources": [{"label": str(x.get("label", "")), "url": str(x.get("url", ""))}
+                              for x in meta.get("extra_sources", []) if isinstance(x, dict) and x.get("label")],
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "matchdays": all_mds,
             "current_matchday": max(played_mds) if played_mds else (all_mds[0] if all_mds else 1),

@@ -4,5 +4,11 @@
   "demo": false,
   "source": "RSSSF (Rec.Sport.Soccer Statistics Foundation) — Karel Stokkermans, « Senegal 2026/27 »",
   "source_url": "https://rsssf.org/tabless/sene2027.html",
-  "source_updated": "19 Nov 2026"
+  "source_updated": "19 Nov 2026",
+  "extra_sources": [
+    {
+      "label": "Journée 6 : Seneweb, « Ligue 1 (6e journée) : L'US Gorée reste leader, Essamaye s'offre le derby de la Casamance », Babacar Sene, 22 nov. 2026 (date exacte des matchs non précisée)",
+      "url": "https://www.seneweb.com/fr/news/Sport/ligue-1-6e-journee-lus-goree-reste-leader-essamaye-soffre-le-derby-de-la-casamance_n_999004363.html"
+    }
+  ]
 }

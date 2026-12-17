@@ -640,6 +640,14 @@ function renderSource(meta) {
   }
   if (meta.source_updated) kids.push(` — document mis à jour le ${meta.source_updated}`);
   kids.push(".");
+  for (const x of meta.extra_sources || []) {
+    kids.push(document.createElement("br"), `${x.label}`);
+    if (/^https?:\/\//.test(x.url)) {
+      const a = document.createElement("a");
+      a.href = x.url; a.textContent = " [lien]"; a.rel = "noopener noreferrer";
+      kids.push(a);
+    }
+  }
   box.replaceChildren(...kids);
   box.hidden = false;
 }
