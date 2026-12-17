@@ -1,0 +1,3 @@
+# Déposez ici vos fichiers de saisie (J01.txt, J02.txt...).
+# Modèle : templates/journee.txt
+# Commande : python3 scripts/saisie.py saisies/J01.txt

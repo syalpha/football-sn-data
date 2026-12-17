@@ -24,26 +24,66 @@ python3 -m unittest discover -s tests
 
 ## Passer aux vraies données
 
-1. **`data/meta.json`** : nom de la compétition, saison, `"demo": false`, et la source de vos données.
-2. **`data/teams.csv`** : `id,name,short,city,color` (`id` court et unique, en minuscules, chiffres, `-` ou `_` uniquement car il sert dans les liens ; `color` au format `#rrggbb`).
-3. **`data/matches.csv`** : `matchday,date,home,away,home_goals,away_goals`.
-   - `date` au format `AAAA-MM-JJ`, `home` et `away` sont des `id` de `teams.csv`.
-   - Pour un match à venir, laissez les deux scores vides.
-   - Après un match, il suffit de remplir les deux scores.
-4. **`data/goals.csv`** (facultatif) : `matchday,home,away,team,player,minute,assist,type`.
-   - Une ligne par but. `matchday`, `home` et `away` identifient le match (le match doit déjà avoir un score).
-   - `team` est l'équipe **à laquelle le but est crédité** ; `minute` est facultative (`23` ou `90+2`) ; `assist` est facultatif.
-   - `type` : vide pour un but normal, `pen` pour un penalty, `og` pour un contre son camp. Pour un `og`, `player` est le joueur de l'équipe adverse ; le but compte pour `team`, pas pour le joueur. Pas de passeur sur un `pen` ni un `og`.
-   - Les buts peuvent être saisis **partiellement** (jamais plus que le score) : le site affiche la part de buts détaillés.
-   - Les ex æquo partagent le même rang (buts, puis penalties, puis passes).
-   - Un joueur est identifié par son nom **et** son équipe. `build.py` refuse deux graphies d'un même nom dans une équipe (« Saliou Ba » et « saliou ba », ou avec/sans accent) pour éviter de créer deux joueurs sans s'en apercevoir, et il ignore les espaces en trop.
-   - L'identifiant d'une page joueur (`tou-saliou-ba`) = identifiant de l'équipe + nom sans accents. Si vous corrigez l'orthographe d'un nom, son lien change : les anciens liens partagés affichent « Joueur introuvable ».
-5. Relancez `python3 scripts/build.py`. Il refuse les données incohérentes (équipe inconnue, score à moitié rempli, doublon, date invalide) en indiquant la ligne fautive.
+Le parcours complet tient en quatre commandes. Rien n'est écrit si une erreur est détectée : vos fichiers restent intacts.
 
-Supprimez `scripts/make_demo.py` quand vous n'en avez plus besoin : il écrase `data/matches.csv` et `data/goals.csv`.
+### 1. Initialiser la saison (une seule fois)
+```bash
+python3 scripts/init_real.py --competition "Nom du championnat" --season "2026-27" \
+    --source "D'où viennent vos données" \
+    --equipes "Équipe A; Équipe B; Équipe C; Équipe D"
+```
+Sans `--oui`, le script montre seulement ce qu'il ferait. Relancez avec `--oui` pour confirmer : il remplace les données de démo (`meta.json`, `teams.csv`, `matches.csv`, `goals.csv`) et règle `"demo": false`, ce qui retire le bandeau jaune. Il refuse d'écraser des données déjà réelles (sauf `--force`), et `make_demo.py` refuse aussi de s'exécuter dessus.
+
+Ouvrez ensuite **`data/teams.csv`** pour vérifier ce qui a été généré automatiquement : le **sigle** (3 lettres, affiché sur les graphiques), la **ville** (facultative) et la **couleur** (`#rrggbb`). L'`id` ne doit contenir que des minuscules, chiffres, `-` ou `_` car il sert dans les liens.
+
+### 2. Importer le calendrier (une seule fois)
+Préparez un tableur avec les colonnes `journee, date, domicile, exterieur` (modèle : `templates/calendrier.csv`), exportez-le en CSV, puis :
+```bash
+python3 scripts/saisie.py calendrier.csv
+```
+Les équipes peuvent s'écrire par nom complet, sigle, id, ou **nom partiel** s'il est sans ambiguïté (« Touba » pour « Touba Étoile »), sans souci d'accents ni de majuscules. Les dates acceptent `AAAA-MM-JJ` ou `JJ/MM/AAAA`.
+
+### 3. Saisir chaque journée
+Copiez `templates/journee.txt` dans un nouveau fichier `saisies/J11.txt`, adaptez-le, puis :
+```bash
+python3 scripts/saisie.py saisies/J11.txt --dry-run   # vérifie et résume, n'écrit rien
+python3 scripts/saisie.py saisies/J11.txt             # écrit data/*.csv et régénère site/data.json
+```
+```
+journee 11
+date 2026-11-21
+
+Touba Étoile 2-1 Saint-Louis Lagune
+  Touba Étoile: Saliou Ba 23' (Mor Ba), Mor Ba 55' pen
+  Saint-Louis Lagune: Abdou Diouf 70'
+Kaolack Sel FC - Thiès Rail Club          <- match à venir (sans score)
+```
+- Les lignes de buts sont facultatives. `minute`, `(passeur)` et `pen` / `csc` le sont aussi. Un contre son camp s'écrit sous l'équipe qui **reçoit** le but, avec le nom du joueur adverse : `Samba Ndiaye 40' csc`.
+- Les apostrophes typographiques (`’`) des claviers de téléphone sont acceptées.
+- **Relancer le même fichier est sans danger** : le résultat est identique. Un match déjà présent (même journée, même domicile/extérieur) est mis à jour, sinon il est ajouté.
+- Une ligne **sans score** n'efface jamais un résultat existant. Les lignes de buts d'un match **remplacent** ses buts déjà saisis ; sans ligne de buts, les buts existants sont conservés.
+- Toutes les erreurs du fichier sont listées d'un coup, avec le numéro de ligne et des suggestions (« équipe inconnue… Vouliez-vous dire : … ? »). Les données obtenues sont revalidées en entier (score cohérent avec les buts, noms de joueurs cohérents…) avant la moindre écriture.
+- Avertissement (non bloquant) si une équipe joue deux fois dans la même journée.
+
+### 4. Publier
+```bash
+git add -A && git commit -m "Journée 11" && git push
+```
+Le site se met à jour en une à deux minutes.
+
+### Saisie directe des CSV (alternative)
+Vous pouvez aussi éditer `data/*.csv` à la main puis lancer `python3 scripts/build.py`, qui valide tout et indique la ligne fautive.
+- **`matches.csv`** : `matchday,date,home,away,home_goals,away_goals` (`home` et `away` sont des `id` ; deux scores vides = match à venir).
+- **`goals.csv`** : `matchday,home,away,team,player,minute,assist,type`. Une ligne par but. `team` est l'équipe **à laquelle le but est crédité** ; `type` est vide, `pen` ou `og` (pour un `og`, `player` est le joueur de l'équipe adverse et le but compte pour `team`). Pas de passeur sur un `pen` ni un `og`. Les buts peuvent être partiels (jamais plus que le score) : le site affiche la part de buts détaillés.
+- Les ex æquo partagent le même rang (buts, puis penalties, puis passes).
+- Un joueur est identifié par son nom **et** son équipe. `build.py` refuse deux graphies d'un même nom dans une équipe (« Saliou Ba » et « saliou ba », ou avec/sans accent) et ignore les espaces en trop.
+- L'identifiant d'une page joueur (`tou-saliou-ba`) = identifiant de l'équipe + nom sans accents. Corriger l'orthographe d'un nom change son lien : les anciens liens partagés affichent « Joueur introuvable ».
+
+### Début de saison
+Le site fonctionne dès l'étape 1 : sans match joué, il affiche le classement par ordre alphabétique avec un message explicatif ; avec le calendrier seul, l'onglet Journées montre les matchs « à jouer ». Les statistiques, les exports PNG et les comparaisons se remplissent avec les premiers résultats.
 
 ### Où trouver les vraies données
-Je n'ai pas pu en récupérer automatiquement. Les pistes : la Ligue Sénégalaise de Football Professionnel et la FSF (calendriers et résultats officiels), la presse sportive locale, et la saisie manuelle après chaque journée (5 minutes pour 8 matchs). Vérifiez les conditions d'utilisation de toute source avant de la réutiliser, et citez-la dans `meta.json`.
+Je n'ai pas pu en récupérer automatiquement. Les pistes : les calendriers et résultats officiels de la fédération et de la ligue, la presse sportive locale, et la saisie manuelle après chaque journée (quelques minutes pour 8 matchs). Vérifiez les conditions d'utilisation de toute source avant de la réutiliser, et citez-la avec `--source` (ou dans `meta.json`).
 
 ## Mise en ligne (GitHub Pages)
 Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie `site/` à chaque push sur `main`.
@@ -52,9 +92,12 @@ Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie 
 ## Organisation du dépôt
 ```
 data/        teams.csv, matches.csv, goals.csv, meta.json  (vos données)
-scripts/     build.py (CSV -> site/data.json), make_demo.py (matchs et buts fictifs)
+scripts/     build.py (CSV -> site/data.json), saisie.py (saisie texte / calendrier CSV),
+             init_real.py (passage de la démo à une vraie saison), make_demo.py (données fictives)
+templates/   journee.txt (modèle de saisie), calendrier.csv (modèle de calendrier)
+saisies/     (à créer) vos fichiers de saisie J01.txt, J02.txt… : historique de ce qui a été saisi
 site/        index.html, style.css, app.js, data.json
-tests/       tests unitaires de build.py
+tests/       tests unitaires de build.py et de la saisie
 docs_calendrier_editorial.md   plan de contenu sur 90 jours
 ```
 

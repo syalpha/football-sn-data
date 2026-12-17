@@ -1,0 +1,25 @@
+# Modèle de saisie d'une journée — copiez-le dans saisies/J11.txt puis adaptez.
+# Les lignes qui commencent par # sont ignorées.
+# Les équipes s'écrivent comme dans data/teams.csv (nom, sigle ou id), sans souci d'accents ni de majuscules.
+
+journee 11
+date 2026-11-21
+
+# Match joué : « Équipe domicile  score  Équipe extérieur »
+Équipe Alpha 2-1 Équipe Beta
+  # Buts : « Équipe: Joueur minute' (passeur) type, ... »  (minute, passeur et type sont facultatifs)
+  Équipe Alpha: Moussa Diop 23' (Pape Sow), Omar Fall 55' pen
+  Équipe Beta: Ibrahima Ba 70'
+
+# Contre son camp : sous l'équipe qui REÇOIT le but, avec le nom du joueur adverse et « csc »
+Équipe Gamma 1-0 Équipe Delta
+  Équipe Gamma: Samba Ndiaye 40' csc
+
+# Autre jour de la même journée
+date 2026-11-22
+
+# Match sans buts détaillés : le score suffit
+Équipe Epsilon 0-0 Équipe Zeta
+
+# Match à venir : pas de score
+Équipe Eta - Équipe Theta

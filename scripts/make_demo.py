@@ -5,6 +5,7 @@ Round-robin aller-retour entre les équipes de data/teams.csv ; les `PLAYED`
 premières journées reçoivent un score, les suivantes restent à jouer.
 """
 import csv
+import json
 import math
 import random
 from datetime import date, timedelta
@@ -83,6 +84,10 @@ def make_goals(rng, teams, played):
 
 
 def main():
+    meta = ROOT / "data" / "meta.json"
+    if meta.exists() and not json.loads(meta.read_text(encoding="utf-8")).get("demo", False):
+        raise SystemExit("Refus : data/meta.json indique des données réelles (demo=false). "
+                         "make_demo.py écraserait vos matchs et vos buts.")
     rng = random.Random(SEED)
     with open(ROOT / "data" / "teams.csv", encoding="utf-8", newline="") as f:
         ids = [row["id"] for row in csv.DictReader(f)]
