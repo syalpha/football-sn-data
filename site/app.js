@@ -21,7 +21,7 @@ function build(node, attrs, kids) {
     else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
     else node.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) {
+  for (const kid of kids.flat(Infinity)) { // tableaux imbriqués acceptés
     if (kid == null || kid === false) continue;
     node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
@@ -133,9 +133,18 @@ function exportScorersPng(list, teamName) {
 }
 
 /* ---------- Journées ---------- */
-function goalLabel(g) {
+let PLAYER_ID = new Map(); // "équipe|nom" -> id du profil
+
+function playerLink(team, name, text) {
+  const id = PLAYER_ID.get(`${team}|${name}`);
+  return id ? el("a", { class: "plink", href: `#joueur=${id}` }, text ?? name) : (text ?? name);
+}
+
+function goalLine(g, m) {
   const min = g.minute ? `${g.minute}' ` : "";
-  return `${min}${g.player}${g.type === "pen" ? " (pen.)" : g.type === "og" ? " (csc)" : ""}`;
+  // pour un csc, le joueur appartient à l'équipe adverse de celle qui reçoit le but
+  const team = g.type === "og" ? (g.team === m.home ? m.away : m.home) : g.team;
+  return el("span", {}, min, playerLink(team, g.player), g.type === "pen" ? " (pen.)" : g.type === "og" ? " (csc)" : "");
 }
 
 function matchItem(m, highlight) {
@@ -148,8 +157,8 @@ function matchItem(m, highlight) {
     score,
     el("span", { class: "away" }, highlight === m.away ? el("strong", {}, D.teams[m.away].name) : D.teams[m.away].name),
     m.goals && m.goals.length > 0 && el("div", { class: "events" },
-      el("div", { class: "h" }, m.goals.filter((g) => g.team === m.home).map((g) => el("span", {}, goalLabel(g)))),
-      el("div", { class: "a" }, m.goals.filter((g) => g.team === m.away).map((g) => el("span", {}, goalLabel(g))))));
+      el("div", { class: "h" }, m.goals.filter((g) => g.team === m.home).map((g) => goalLine(g, m))),
+      el("div", { class: "a" }, m.goals.filter((g) => g.team === m.away).map((g) => goalLine(g, m)))));
 }
 
 function renderMatchday() {
@@ -166,21 +175,23 @@ function renderMatchday() {
 }
 
 /* ---------- Graphiques ---------- */
-function barChart(data) {
+function barChart(data, label = "Buts par journée") {
   const W = 640, H = 220, m = { l: 30, r: 10, t: 14, b: 28 };
   const max = Math.max(1, ...data.map((d) => d.goals));
   const bw = (W - m.l - m.r) / data.length;
-  const s = svg("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Buts par journée" });
-  for (let i = 0; i <= 4; i++) {
-    const y = H - m.b - ((H - m.t - m.b) * i) / 4;
+  const step = Math.ceil(data.length / 15); // une étiquette de journée sur `step` si la saison est longue
+  const ticks = Math.min(4, max);
+  const s = svg("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label });
+  for (let i = 0; i <= ticks; i++) {
+    const y = H - m.b - ((H - m.t - m.b) * i) / ticks;
     s.append(svg("line", { class: "grid", x1: m.l, x2: W - m.r, y1: y, y2: y }),
-      svg("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }, Math.round((max * i) / 4)));
+      svg("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }, Math.round((max * i) / ticks)));
   }
   data.forEach((d, i) => {
     const h = ((H - m.t - m.b) * d.goals) / max, x = m.l + i * bw + bw * 0.15, y = H - m.b - h;
-    s.append(svg("rect", { x, y, width: bw * 0.7, height: h, rx: 3, fill: "var(--accent)" }),
-      svg("text", { x: x + bw * 0.35, y: y - 4, "text-anchor": "middle" }, d.goals),
-      svg("text", { x: x + bw * 0.35, y: H - 10, "text-anchor": "middle" }, `J${d.matchday}`));
+    s.append(svg("rect", { x, y, width: bw * 0.7, height: h, rx: 3, fill: "var(--accent)" }));
+    if (d.goals > 0) s.append(svg("text", { x: x + bw * 0.35, y: y - 4, "text-anchor": "middle" }, d.goals));
+    if (i % step === 0) s.append(svg("text", { x: x + bw * 0.35, y: H - 10, "text-anchor": "middle" }, `J${d.matchday}`));
   });
   return s;
 }
@@ -215,7 +226,7 @@ function playerTable(list, cols) {
     el("tbody", {}, list.map((p) => el("tr", {},
       el("td", {}, p.rank),
       el("td", { class: "player" },
-        el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), p.player),
+        el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), playerLink(p.team, p.player)),
         el("div", { class: "small" }, D.teams[p.team].name)),
       cols.map((c) => el("td", { class: c.main ? "num pts" : "num" }, c.get(p))))))));
 }
@@ -268,6 +279,116 @@ function renderScorers() {
   draw();
 }
 
+/* ---------- Joueurs ---------- */
+const plain = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const playerFilters = { q: "", team: "" }; // conservés quand on revient de la page d'un joueur
+
+function renderPlayersView(id) {
+  const root = document.getElementById("view-players");
+  if (id) renderPlayerDetail(root, id);
+  else renderPlayerList(root);
+}
+
+function renderPlayerList(root) {
+  document.title = `Joueurs — ${D.meta.competition}`;
+  if (D.players.length === 0) {
+    root.replaceChildren(el("h2", {}, "Joueurs"),
+      el("p", { class: "empty" }, "Aucun joueur pour l'instant : ils apparaissent dès que data/goals.csv contient des buts (voir le README)."));
+    return;
+  }
+  const search = el("input", { type: "search", class: "search", placeholder: "Rechercher un joueur…", "aria-label": "Rechercher un joueur", value: playerFilters.q });
+  const select = el("select", { "aria-label": "Filtrer par équipe" }, el("option", { value: "" }, "Toutes les équipes"),
+    D.standings.map((r) => el("option", { value: r.team }, D.teams[r.team].name)));
+  select.value = playerFilters.team;
+  const out = el("div");
+  const LIMIT = 100;
+  const draw = () => {
+    const q = plain(playerFilters.q.trim());
+    const list = D.players.filter((p) => (!playerFilters.team || p.team === playerFilters.team) && (!q || plain(p.player).includes(q)));
+    out.replaceChildren(
+      el("p", { class: "note", role: "status" }, `${list.length} joueur${list.length > 1 ? "s" : ""}${list.length > LIMIT ? ` · les ${LIMIT} premiers sont affichés, affinez la recherche` : ""}`),
+      list.length === 0 ? el("p", { class: "empty" }, "Aucun joueur ne correspond.") : el("div", { class: "card table-wrap" }, el("table", {},
+        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Joueur"),
+          el("th", { scope: "col", class: "num" }, "Buts"), el("th", { scope: "col", class: "num" }, "Passes"))),
+        el("tbody", {}, list.slice(0, LIMIT).map((p) => el("tr", {},
+          el("td", { class: "player" },
+            el("span", { class: "team" }, el("span", { class: "dot", style: `background:${D.teams[p.team].color}` }), playerLink(p.team, p.player)),
+            el("div", { class: "small" }, D.teams[p.team].name)),
+          el("td", { class: "num pts" }, p.goals), el("td", { class: "num" }, p.assists)))))));
+  };
+  search.addEventListener("input", () => { playerFilters.q = search.value; draw(); });
+  select.addEventListener("change", () => { playerFilters.team = select.value; draw(); });
+  root.replaceChildren(el("div", { class: "toolbar" }, el("h2", {}, "Joueurs"), select), el("div", { class: "toolbar" }, search), out);
+  draw();
+}
+
+function renderPlayerDetail(root, id) {
+  const back = el("a", { class: "back", href: "#players" }, "← Tous les joueurs");
+  const p = D.players.find((x) => x.id === id);
+  if (!p) {
+    document.title = `Joueur introuvable — ${D.meta.competition}`;
+    root.replaceChildren(back, el("p", { class: "empty" }, "Joueur introuvable. Le lien est peut-être périmé : les données ont été mises à jour."));
+    return;
+  }
+  document.title = `${p.player} — ${D.meta.competition}`;
+  const t = D.teams[p.team];
+  const kpi = (v, l) => el("div", { class: "kpi" }, el("b", {}, v), el("span", {}, l));
+  const ord = (n) => (n === 1 ? "1er" : `${n}e`);
+  const ranks = [p.scorer_rank && `${ord(p.scorer_rank)} au classement des buteurs`, p.assist_rank && `${ord(p.assist_rank)} au classement des passeurs`].filter(Boolean);
+  // buts par match de l'équipe (les matchs sans but comptent pour 0)
+  const perMatch = D.matches.filter((m) => m.played && (m.home === p.team || m.away === p.team))
+    .map((m) => ({ matchday: m.matchday, goals: p.log.filter((e) => e.kind === "goal" && e.matchday === m.matchday).length }));
+  const venue = (e) => `${e.venue === "home" ? "vs" : "à"} ${D.teams[e.opponent].name}`;
+  const eventCell = (e) => e.kind === "goal"
+    ? [e.pen ? "But (penalty)" : "But", e.assist ? [" · passe de ", playerLink(p.team, e.assist)] : null]
+    : e.kind === "assist" ? ["Passe pour ", playerLink(p.team, e.scorer)] : "But contre son camp";
+  const h = el("h2", { tabindex: "-1" }, p.player);
+  root.replaceChildren(
+    back,
+    el("div", { class: "toolbar" }, h,
+      el("button", { class: "btn", type: "button", onclick: () => exportPlayerPng(p) }, "Exporter la fiche (PNG)")),
+    el("p", { class: "note" }, teamTag(p.team), ` · ${t.city}`, ranks.length ? ` · ${ranks.join(" · ")}` : ""),
+    el("div", { class: "kpis" },
+      kpi(p.goals, "buts"), kpi(p.assists, "passes décisives"), kpi(p.contributions, "buts + passes"),
+      kpi(p.pens, "penalties marqués"), kpi(p.matches_scored, "matchs avec un but"), kpi(p.best_streak, "meilleure série (matchs d'affilée)"),
+      p.own_goals > 0 && kpi(p.own_goals, "contre son camp")),
+    p.goals > 0 && el("div", {}, el("h2", {}, "Buts par match"), el("div", { class: "card" }, barChart(perMatch, `Buts de ${p.player} par journée`))),
+    el("h2", {}, "Journal"),
+    el("div", { class: "card table-wrap" }, el("table", {},
+      el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "J"), el("th", { scope: "col" }, "Match"), el("th", { scope: "col" }, "Événement"))),
+      el("tbody", {}, p.log.map((e) => el("tr", {},
+        el("td", {}, `J${e.matchday}`),
+        el("td", { class: "player wrap" }, venue(e), el("div", { class: "small" }, `${e.score.replace("-", " – ")} · ${fmtDate(e.date)}`)),
+        el("td", { class: "player wrap" }, e.minute ? el("strong", {}, `${e.minute}' `) : null, eventCell(e))))))),
+    el("p", { class: "note coverage" }, `Statistiques établies sur les buts détaillés (${D.stats.goals_recorded} sur ${D.stats.goals}). Séries : matchs consécutifs de l'équipe avec au moins un but.`));
+  window.scrollTo(0, 0);
+  h.focus({ preventScroll: true });
+}
+
+function exportPlayerPng(p) {
+  const t = D.teams[p.team];
+  const f = drawFrame(p.player, `${t.name} · ${D.meta.competition}`);
+  const { g, pad } = f;
+  g.fillStyle = t.color; g.fillRect(pad, 200, 960, 8);
+  const tile = (x, y, w, h, value, label, main) => {
+    g.fillStyle = "#10241a"; g.fillRect(x, y, w, h);
+    g.textAlign = "center";
+    g.fillStyle = main ? "#3ccb7a" : "#ffffff"; g.font = `700 ${main ? 170 : 120}px system-ui, sans-serif`;
+    g.fillText(String(value), x + w / 2, y + h / 2 + (main ? 40 : 30));
+    g.fillStyle = "#9db0a3"; g.font = "30px system-ui, sans-serif"; g.fillText(label, x + w / 2, y + h - 34, w - 20);
+  };
+  tile(pad, 250, 300, 340, p.goals, "Buts", true);
+  tile(pad + 330, 250, 300, 340, p.assists, "Passes", true);
+  tile(pad + 660, 250, 300, 340, p.contributions, "Buts + passes", true);
+  tile(pad, 620, 300, 260, p.matches_scored, "Matchs avec but");
+  tile(pad + 330, 620, 300, 260, p.best_streak, "Meilleure série");
+  tile(pad + 660, 620, 300, 260, p.pens, "Penalties");
+  g.textAlign = "left"; g.fillStyle = "#3ccb7a"; g.font = "600 40px system-ui, sans-serif";
+  if (p.scorer_rank) g.fillText(`${p.scorer_rank === 1 ? "1er" : p.scorer_rank + "e"} au classement des buteurs`, pad, 970, 960);
+  if (p.assist_rank) g.fillText(`${p.assist_rank === 1 ? "1er" : p.assist_rank + "e"} au classement des passeurs`, pad, 1030, 960);
+  savePng(f.c, `joueur-${p.id}.png`);
+}
+
 /* ---------- Stats ---------- */
 function rankList(items, unit) {
   return el("ol", { class: "rank" }, items.map((i) =>
@@ -300,7 +421,7 @@ function squadCard(id) {
   return el("div", {}, el("h2", {}, "Buteurs et passeurs"),
     el("div", { class: "card table-wrap" }, el("table", {},
       el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Joueur"), el("th", { scope: "col", class: "num" }, "Buts"), el("th", { scope: "col", class: "num" }, "Passes"))),
-      el("tbody", {}, list.map((p) => el("tr", {}, el("td", { class: "player" }, p.player), el("td", { class: "num pts" }, p.goals), el("td", { class: "num" }, p.assists)))))),
+      el("tbody", {}, list.map((p) => el("tr", {}, el("td", { class: "player" }, playerLink(p.team, p.player)), el("td", { class: "num pts" }, p.goals), el("td", { class: "num" }, p.assists)))))),
     el("h2", {}, "Matchs"));
 }
 
@@ -327,19 +448,29 @@ function renderTeam() {
 }
 
 /* ---------- Onglets + démarrage ---------- */
-function setupTabs() {
+/* Routage par hash : #classement... pour les onglets, #joueur=<id> pour la page d'un joueur (lien partageable). */
+function route() {
+  let hash = location.hash.slice(1);
+  try { hash = decodeURIComponent(hash); } catch { /* hash mal formé : onglet par défaut */ }
+  const playerId = hash.startsWith("joueur=") ? hash.slice("joueur=".length) : null;
+  const name = playerId ? "players" : hash;
   const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const show = (tab) => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    history.replaceState(null, "", `#${tab.id.replace("tab-", "")}`);
-  };
-  tabs.forEach((t) => t.addEventListener("click", () => show(t)));
-  const wanted = document.getElementById(`tab-${location.hash.slice(1)}`);
-  if (wanted) show(wanted);
+  const current = tabs.find((t) => t.id === `tab-${name}`) || tabs[0];
+  tabs.forEach((t) => {
+    const on = t === current;
+    t.setAttribute("aria-selected", String(on));
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  current.scrollIntoView({ inline: "nearest", block: "nearest" }); // l'onglet actif reste visible dans la barre défilante
+  if (current.id === "tab-players") renderPlayersView(playerId);
+  else document.title = `${D.meta.competition} — Football SN Data`;
+}
+
+function setupTabs() {
+  document.querySelectorAll('[role="tab"]').forEach((t) =>
+    t.addEventListener("click", () => { location.hash = t.id.replace("tab-", ""); }));
+  window.addEventListener("hashchange", route);
+  route();
 }
 
 async function main() {
@@ -352,6 +483,7 @@ async function main() {
     document.getElementById("demo-banner").hidden = !D.meta.demo;
     document.getElementById("generated").textContent = `Mis à jour le ${D.meta.generated}.`;
     document.title = `${D.meta.competition} — Football SN Data`;
+    PLAYER_ID = new Map(D.players.map((p) => [`${p.team}|${p.player}`, p.id]));
     renderTable(); renderMatchday(); renderScorers(); renderStats(); renderTeam(); setupTabs();
   } catch (e) {
     const box = document.getElementById("error");

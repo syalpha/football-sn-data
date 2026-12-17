@@ -141,6 +141,83 @@ class GoalsValidationTest(unittest.TestCase):
                 self.load(text)
 
 
+class PlayersTest(unittest.TestCase):
+    MS = [m(1, "a", "b", 3, 1, "2026-01-01"), m(2, "c", "a", 0, 2, "2026-01-08"), m(3, "a", "b", 1, 1, "2026-01-15"),
+          m(4, "b", "a", 0, 0, "2026-01-22")]
+
+    def build(self, goals):
+        scorers, assisters = build.compute_scorers(goals)
+        players = build.compute_players(TEAMS, self.MS, goals, scorers, assisters)
+        return {(p["team"], p["player"]): p for p in players}
+
+    def test_totals_log_opponent_venue_and_score(self):
+        goals = [g("a", "Moussa", "10", "Pape"), g("a", "Moussa", "55", kind="pen"),
+                 g("b", "Omar", "70"), g("a", "Moussa", "30", md=2, home="c", away="a")]
+        pl = self.build(goals)
+        mou = pl[("a", "Moussa")]
+        self.assertEqual((mou["goals"], mou["pens"], mou["contributions"]), (3, 1, 3))
+        first = mou["log"][0]
+        self.assertEqual((first["matchday"], first["opponent"], first["venue"], first["score"]), (1, "b", "home", "3-1"))
+        away = [e for e in mou["log"] if e["matchday"] == 2][0]
+        self.assertEqual((away["opponent"], away["venue"], away["score"]), ("c", "away", "2-0"))
+        pape = pl[("a", "Pape")]
+        self.assertEqual((pape["goals"], pape["assists"]), (0, 1))
+        self.assertEqual(pape["log"][0]["scorer"], "Moussa")
+
+    def test_own_goal_is_logged_for_the_opposing_player_only(self):
+        # csc de Pape (équipe b) crédité à a dans le match 1 (a 3 - b 1)
+        pl = self.build([g("a", "Pape", "40", kind="og")])
+        pape = pl[("b", "Pape")]
+        self.assertEqual((pape["goals"], pape["own_goals"]), (0, 1))
+        e = pape["log"][0]
+        self.assertEqual((e["kind"], e["opponent"], e["venue"], e["score"]), ("og", "a", "away", "1-3"))
+        self.assertNotIn(("a", "Pape"), pl)
+
+    def test_streak_counts_consecutive_team_matches(self):
+        goals = [g("a", "Moussa", md=1), g("a", "Moussa", md=2, home="c", away="a"), g("a", "Moussa", md=4, home="b", away="a")]
+        mou = self.build(goals)[("a", "Moussa")]
+        # matchs de a : J1, J2, J3, J4 -> marqué en J1, J2, (pas J3), J4
+        self.assertEqual((mou["matches_scored"], mou["best_streak"]), (3, 2))
+
+    def test_ranks_attached_and_ids_unique(self):
+        goals = [g("a", "Moussa"), g("a", "Moussa"), g("b", "Omar", assist="Zoé")]
+        pl = self.build(goals)
+        self.assertEqual(pl[("a", "Moussa")]["scorer_rank"], 1)
+        self.assertIsNone(pl[("b", "Zoé")]["scorer_rank"])
+        self.assertEqual(pl[("b", "Zoé")]["assist_rank"], 1)
+        self.assertEqual(len({p["id"] for p in pl.values()}), len(pl))
+
+    def test_slugify_removes_accents(self):
+        self.assertEqual(build.slugify("Ismaïla Bâ-Diop"), "ismaila-ba-diop")
+
+
+class NameSpellingTest(unittest.TestCase):
+    MATCHES = [m(1, "a", "b", 3, 1)]
+
+    def load(self, text):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "goals.csv"
+        p.write_text("matchday,home,away,team,player,minute,assist,type\n" + text, encoding="utf-8")
+        return build.load_goals(self.MATCHES, p)
+
+    def test_inconsistent_spelling_is_rejected(self):
+        with self.assertRaisesRegex(build.DataError, "graphies"):
+            self.load("1,a,b,a,Saliou Ba,10,,\n1,a,b,a,saliou ba,20,,\n")
+        with self.assertRaisesRegex(build.DataError, "graphies"):
+            self.load("1,a,b,a,Ismaila Ba,10,,\n1,a,b,a,Ismaïla Ba,20,,\n")
+        with self.assertRaisesRegex(build.DataError, "graphies"):
+            self.load("1,a,b,a,Omar Sy,10,,\n1,a,b,a,Pape,20,Omar  sy,\n")
+
+    def test_extra_spaces_are_normalised_and_same_name_in_two_teams_is_fine(self):
+        goals = self.load("1,a,b,a,Saliou   Ba,10,,\n1,a,b,b,Saliou Ba,20,,\n")
+        self.assertEqual({g["player"] for g in goals}, {"Saliou Ba"})
+
+    def test_own_goal_player_belongs_to_opponent_team(self):
+        # même nom dans l'équipe b (csc) et dans l'équipe a : deux joueurs, pas de conflit
+        goals = self.load("1,a,b,a,Omar Sy,10,,og\n1,a,b,a,Omar Sy,20,,\n")
+        self.assertEqual(len(goals), 2)
+
+
 class FullBuildTest(unittest.TestCase):
     def test_repo_data_builds(self):
         out = build.build()

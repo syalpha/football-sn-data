@@ -4,7 +4,7 @@
   "season": "2026-27 (DÉMO)",
   "demo": true,
   "source": "Données fictives générées par scripts/make_demo.py",
-  "generated": "2026-12-17 10:21 UTC",
+  "generated": "2026-12-17 10:25 UTC",
   "matchdays": [
    1,
    2,
@@ -2493,6 +2493,2696 @@
    "pens": 0,
    "assists": 1,
    "rank": 33
+  }
+ ],
+ "players": [
+  {
+   "id": "tou-saliou-ba",
+   "player": "Saliou Ba",
+   "team": "tou",
+   "goals": 8,
+   "pens": 0,
+   "assists": 3,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "22",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-3",
+     "pen": false,
+     "assist": "Tidiane Mbaye"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "57",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "58",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Tidiane Mbaye"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "47",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Saliou Gomis"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "75",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-4",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "77",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-4",
+     "pen": false,
+     "assist": "Saliou Gomis"
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "goal",
+     "minute": "40",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "68",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "3-0",
+     "pen": false,
+     "assist": "Cheikh Keita"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "85",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "3-0",
+     "pen": false,
+     "assist": "Saliou Gomis"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "assist",
+     "minute": "25",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Tidiane Mbaye"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "assist",
+     "minute": "44",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Saliou Gomis"
+    }
+   ],
+   "matches_scored": 5,
+   "best_streak": 3,
+   "contributions": 11,
+   "scorer_rank": 1,
+   "assist_rank": 2
+  },
+  {
+   "id": "sai-abdou-diouf",
+   "player": "Abdou Diouf",
+   "team": "sai",
+   "goals": 8,
+   "pens": 3,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "79",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Abdou Mbaye"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "24",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Abdou Ba"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "12",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "58",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "pen": false,
+     "assist": "Abdou Ba"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "65",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "pen": false,
+     "assist": "Ismaïla Coly"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "72",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "1-0",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "goal",
+     "minute": "72",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "1-1",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "69",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 6,
+   "best_streak": 2,
+   "contributions": 8,
+   "scorer_rank": 2,
+   "assist_rank": null
+  },
+  {
+   "id": "zig-abdoulaye-sene",
+   "player": "Abdoulaye Sène",
+   "team": "zig",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "79",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "19",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "3-2",
+     "pen": false,
+     "assist": "Latyr Bassène"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "24",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "66",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "1-4",
+     "pen": false,
+     "assist": "Samba Diagne"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "67",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Modou Fall"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "86",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "2-0",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "assist",
+     "minute": "48",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "1-1",
+     "scorer": "Aliou Coly"
+    }
+   ],
+   "matches_scored": 5,
+   "best_streak": 5,
+   "contributions": 7,
+   "scorer_rank": 4,
+   "assist_rank": 22
+  },
+  {
+   "id": "tam-diaga-sow",
+   "player": "Diaga Sow",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "8",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "3-2",
+     "pen": false,
+     "assist": "Demba Wade"
+    },
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "10",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "3-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "54",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "3-2",
+     "pen": false,
+     "assist": "Lamine Gueye"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "3",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "28",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Daouda Gueye"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "71",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Malick Niang"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "81",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "1-1",
+     "scorer": "Demba Wade"
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 1,
+   "contributions": 7,
+   "scorer_rank": 4,
+   "assist_rank": 22
+  },
+  {
+   "id": "tam-lamine-gueye",
+   "player": "Lamine Gueye",
+   "team": "tam",
+   "goals": 6,
+   "pens": 1,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "54",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "3-2",
+     "scorer": "Diaga Sow"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "4",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": "Ousmane Diouf"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "22",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-2",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "1",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Daouda Gueye"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "46",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Ousmane Diouf"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "51",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Demba Wade"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "66",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Daouda Gueye"
+    }
+   ],
+   "matches_scored": 4,
+   "best_streak": 2,
+   "contributions": 7,
+   "scorer_rank": 4,
+   "assist_rank": 22
+  },
+  {
+   "id": "mbo-lamine-lo",
+   "player": "Lamine Lô",
+   "team": "mbo",
+   "goals": 6,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "65",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": "Boubacar Ndiaye"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "35",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": "Boubacar Ndiaye"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "85",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "56",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "pen": false,
+     "assist": "Idy Keita"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "67",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "48",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "pen": false,
+     "assist": "Bocar Manga"
+    }
+   ],
+   "matches_scored": 4,
+   "best_streak": 2,
+   "contributions": 6,
+   "scorer_rank": 3,
+   "assist_rank": null
+  },
+  {
+   "id": "mbo-idy-keita",
+   "player": "Idy Keita",
+   "team": "mbo",
+   "goals": 5,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "55",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Boubacar Ndiaye"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "85",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Boubacar Ndiaye"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "56",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "scorer": "Lamine Lô"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "85",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "pen": false,
+     "assist": "Bocar Manga"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "42",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "pen": false,
+     "assist": "Bocar Manga"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "58",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "pen": false,
+     "assist": "Yaya Dione"
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "goal",
+     "minute": "27",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Demba Cissé"
+    }
+   ],
+   "matches_scored": 4,
+   "best_streak": 3,
+   "contributions": 7,
+   "scorer_rank": 7,
+   "assist_rank": 7
+  },
+  {
+   "id": "tou-saliou-gomis",
+   "player": "Saliou Gomis",
+   "team": "tou",
+   "goals": 5,
+   "pens": 2,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "2",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "2-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "47",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Saliou Ba"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "37",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-4",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "77",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-4",
+     "scorer": "Saliou Ba"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "56",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "3-0",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "85",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "3-0",
+     "scorer": "Saliou Ba"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "44",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Saliou Ba"
+    }
+   ],
+   "matches_scored": 5,
+   "best_streak": 2,
+   "contributions": 7,
+   "scorer_rank": 10,
+   "assist_rank": 7
+  },
+  {
+   "id": "kao-aliou-sagna",
+   "player": "Aliou Sagna",
+   "team": "kao",
+   "goals": 5,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "66",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Modou Diop"
+    },
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "78",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "75",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Cheikh Ndao"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "54",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "62",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "1-4",
+     "scorer": "Modou Diop"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "57",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Modou Diop"
+    }
+   ],
+   "matches_scored": 4,
+   "best_streak": 3,
+   "contributions": 6,
+   "scorer_rank": 8,
+   "assist_rank": 25
+  },
+  {
+   "id": "thi-mbaye-sy",
+   "player": "Mbaye Sy",
+   "team": "thi",
+   "goals": 5,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "31",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "1-2",
+     "pen": false,
+     "assist": "Ousmane Gomis"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "49",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Moustapha Seck"
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "goal",
+     "minute": "18",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Massamba Dione"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "12",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "82",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 5,
+   "best_streak": 3,
+   "contributions": 5,
+   "scorer_rank": 9,
+   "assist_rank": null
+  },
+  {
+   "id": "tam-demba-wade",
+   "player": "Demba Wade",
+   "team": "tam",
+   "goals": 4,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "8",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "3-2",
+     "scorer": "Diaga Sow"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "74",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "78",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "51",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Lamine Gueye"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "76",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "81",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Diaga Sow"
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 1,
+   "contributions": 6,
+   "scorer_rank": 11,
+   "assist_rank": 9
+  },
+  {
+   "id": "dak-ablaye-lo",
+   "player": "Ablaye Lô",
+   "team": "dak",
+   "goals": 4,
+   "pens": 1,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "70",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-2",
+     "pen": false,
+     "assist": "Pape Niang"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "kao",
+     "venue": "away",
+     "score": "2-1",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "69",
+     "opponent": "kao",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "83",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": "Daouda Diagne"
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 3,
+   "contributions": 4,
+   "scorer_rank": 12,
+   "assist_rank": null
+  },
+  {
+   "id": "tou-mor-ba",
+   "player": "Mor Ba",
+   "team": "tou",
+   "goals": 4,
+   "pens": 1,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "52",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "2-0",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "7",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-3",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "64",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Gora Sané"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "20",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-4",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 4,
+   "best_streak": 2,
+   "contributions": 4,
+   "scorer_rank": 12,
+   "assist_rank": null
+  },
+  {
+   "id": "mbo-boubacar-ndiaye",
+   "player": "Boubacar Ndiaye",
+   "team": "mbo",
+   "goals": 3,
+   "pens": 0,
+   "assists": 4,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "65",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-2",
+     "scorer": "Lamine Lô"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "55",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Idy Keita"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "85",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Idy Keita"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "35",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "2-2",
+     "scorer": "Lamine Lô"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "85",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "pen": false,
+     "assist": "Yaya Dione"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "73",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "1-3",
+     "scorer": "Yaya Dione"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 1,
+   "contributions": 7,
+   "scorer_rank": 14,
+   "assist_rank": 1
+  },
+  {
+   "id": "zig-latyr-bassene",
+   "player": "Latyr Bassène",
+   "team": "zig",
+   "goals": 3,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "20",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "1-3",
+     "pen": false,
+     "assist": "Diaga Keita"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "50",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": "Aliou Coly"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "19",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "3-2",
+     "scorer": "Abdoulaye Sène"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "71",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Samba Diagne"
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 2,
+   "contributions": 4,
+   "scorer_rank": 15,
+   "assist_rank": 26
+  },
+  {
+   "id": "kao-assane-camara",
+   "player": "Assane Camara",
+   "team": "kao",
+   "goals": 3,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "82",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": "Demba Coly"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "19",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": "Modou Diop"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "56",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Amadou Camara"
+    }
+   ],
+   "matches_scored": 3,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 16,
+   "assist_rank": null
+  },
+  {
+   "id": "zig-diaga-keita",
+   "player": "Diaga Keita",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "20",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "1-3",
+     "scorer": "Latyr Bassène"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "29",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "3-2",
+     "scorer": "Samba Diagne"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "42",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 17,
+   "assist_rank": 10
+  },
+  {
+   "id": "thi-ousmane-gomis",
+   "player": "Ousmane Gomis",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "65",
+     "opponent": "mbo",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Serigne Thiam"
+    },
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "25",
+     "opponent": "kao",
+     "venue": "away",
+     "score": "1-1",
+     "scorer": "Gora Diop"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "31",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "1-2",
+     "scorer": "Mbaye Sy"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "goal",
+     "minute": "64",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "1-0",
+     "pen": false,
+     "assist": "Gora Diop"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 17,
+   "assist_rank": 10
+  },
+  {
+   "id": "dak-pape-niang",
+   "player": "Pape Niang",
+   "team": "dak",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "60",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-3",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "70",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-2",
+     "scorer": "Ablaye Lô"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "74",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-2",
+     "scorer": "Mamadou Fall"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "4",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 17,
+   "assist_rank": 10
+  },
+  {
+   "id": "mbo-yaya-dione",
+   "player": "Yaya Dione",
+   "team": "mbo",
+   "goals": 2,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "68",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "58",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "scorer": "Idy Keita"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "85",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "scorer": "Boubacar Ndiaye"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "73",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "1-3",
+     "pen": false,
+     "assist": "Boubacar Ndiaye"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 17,
+   "assist_rank": 10
+  },
+  {
+   "id": "zig-aliou-coly",
+   "player": "Aliou Coly",
+   "team": "zig",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 1,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "og",
+     "minute": "81",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "0-2"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "50",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-2",
+     "scorer": "Latyr Bassène"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "73",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "3-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "goal",
+     "minute": "48",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Abdoulaye Sène"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 21,
+   "assist_rank": 27
+  },
+  {
+   "id": "kao-cheikh-ndao",
+   "player": "Cheikh Ndao",
+   "team": "kao",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "75",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-1",
+     "scorer": "Aliou Sagna"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "goal",
+     "minute": "22",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "89",
+     "opponent": "mbo",
+     "venue": "away",
+     "score": "1-2",
+     "pen": false,
+     "assist": "Demba Coly"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 21,
+   "assist_rank": 27
+  },
+  {
+   "id": "sai-demba-sagna",
+   "player": "Demba Sagna",
+   "team": "sai",
+   "goals": 2,
+   "pens": 1,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "19",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "2-2",
+     "pen": true,
+     "assist": ""
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "73",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "2-2",
+     "scorer": "Ousmane Ndao"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "57",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "pen": false,
+     "assist": "Abdou Ba"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 3,
+   "scorer_rank": 26,
+   "assist_rank": 27
+  },
+  {
+   "id": "thi-gora-diop",
+   "player": "Gora Diop",
+   "team": "thi",
+   "goals": 2,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "goal",
+     "minute": "25",
+     "opponent": "kao",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": "Ousmane Gomis"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "66",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Massamba Dione"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "64",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "1-0",
+     "scorer": "Ousmane Gomis"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 21,
+   "assist_rank": 27
+  },
+  {
+   "id": "dak-latyr-camara",
+   "player": "Latyr Camara",
+   "team": "dak",
+   "goals": 2,
+   "pens": 1,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "60",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": "Aliou Niang"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "61",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "3-1",
+     "pen": true,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 27,
+   "assist_rank": null
+  },
+  {
+   "id": "dak-mamadou-fall",
+   "player": "Mamadou Fall",
+   "team": "dak",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "74",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-2",
+     "pen": false,
+     "assist": "Pape Niang"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "goal",
+     "minute": "47",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": "Daouda Diagne"
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 24,
+   "assist_rank": null
+  },
+  {
+   "id": "sai-ousmane-ndao",
+   "player": "Ousmane Ndao",
+   "team": "sai",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "73",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "2-2",
+     "pen": false,
+     "assist": "Demba Sagna"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "49",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 24,
+   "assist_rank": null
+  },
+  {
+   "id": "mbo-bocar-manga",
+   "player": "Bocar Manga",
+   "team": "mbo",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "own_goals": 1,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "og",
+     "minute": "39",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "1-2"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "85",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "4-1",
+     "scorer": "Idy Keita"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "42",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "scorer": "Idy Keita"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "48",
+     "opponent": "tou",
+     "venue": "away",
+     "score": "4-4",
+     "scorer": "Lamine Lô"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "44",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 28,
+   "assist_rank": 3
+  },
+  {
+   "id": "kao-modou-diop",
+   "player": "Modou Diop",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 3,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "66",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Aliou Sagna"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "19",
+     "opponent": "dak",
+     "venue": "home",
+     "score": "1-2",
+     "scorer": "Assane Camara"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "62",
+     "opponent": "sai",
+     "venue": "away",
+     "score": "1-4",
+     "pen": false,
+     "assist": "Aliou Sagna"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "57",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-0",
+     "scorer": "Aliou Sagna"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 4,
+   "scorer_rank": 28,
+   "assist_rank": 3
+  },
+  {
+   "id": "dak-daouda-diagne",
+   "player": "Daouda Diagne",
+   "team": "dak",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "16",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-3",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "83",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "1-2",
+     "scorer": "Ablaye Lô"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "47",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "3-1",
+     "scorer": "Mamadou Fall"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 30,
+   "assist_rank": 14
+  },
+  {
+   "id": "kao-demba-coly",
+   "player": "Demba Coly",
+   "team": "kao",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "goal",
+     "minute": "49",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "82",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Assane Camara"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "assist",
+     "minute": "89",
+     "opponent": "mbo",
+     "venue": "away",
+     "score": "1-2",
+     "scorer": "Cheikh Ndao"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 30,
+   "assist_rank": 14
+  },
+  {
+   "id": "thi-massamba-dione",
+   "player": "Massamba Dione",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "24",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Serigne Thiam"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "66",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-1",
+     "scorer": "Gora Diop"
+    },
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "assist",
+     "minute": "18",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "1-1",
+     "scorer": "Mbaye Sy"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 30,
+   "assist_rank": 14
+  },
+  {
+   "id": "zig-samba-diagne",
+   "player": "Samba Diagne",
+   "team": "zig",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "goal",
+     "minute": "29",
+     "opponent": "tou",
+     "venue": "home",
+     "score": "3-2",
+     "pen": false,
+     "assist": "Diaga Keita"
+    },
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "66",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "1-4",
+     "scorer": "Abdoulaye Sène"
+    },
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "71",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "1-1",
+     "scorer": "Latyr Bassène"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 30,
+   "assist_rank": 14
+  },
+  {
+   "id": "tou-tidiane-mbaye",
+   "player": "Tidiane Mbaye",
+   "team": "tou",
+   "goals": 1,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "22",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-3",
+     "scorer": "Saliou Ba"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "58",
+     "opponent": "dak",
+     "venue": "away",
+     "score": "2-1",
+     "scorer": "Saliou Ba"
+    },
+    {
+     "matchday": 10,
+     "date": "2026-11-14",
+     "kind": "goal",
+     "minute": "25",
+     "opponent": "tam",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": "Saliou Ba"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 3,
+   "scorer_rank": 30,
+   "assist_rank": 14
+  },
+  {
+   "id": "sai-abdou-mbaye",
+   "player": "Abdou Mbaye",
+   "team": "sai",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "79",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Abdou Diouf"
+    },
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "goal",
+     "minute": "23",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": "Ismaïla Coly"
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 35,
+   "assist_rank": 31
+  },
+  {
+   "id": "thi-moustapha-seck",
+   "player": "Moustapha Seck",
+   "team": "thi",
+   "goals": 1,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "49",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-1",
+     "scorer": "Mbaye Sy"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "goal",
+     "minute": "52",
+     "opponent": "zig",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 35,
+   "assist_rank": 31
+  },
+  {
+   "id": "sai-abdou-ba",
+   "player": "Abdou Ba",
+   "team": "sai",
+   "goals": 0,
+   "pens": 0,
+   "assists": 3,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "24",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-1",
+     "scorer": "Abdou Diouf"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "57",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "scorer": "Demba Sagna"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "58",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "scorer": "Abdou Diouf"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 3,
+   "scorer_rank": null,
+   "assist_rank": 5
+  },
+  {
+   "id": "tam-daouda-gueye",
+   "player": "Daouda Gueye",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 3,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "1",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Lamine Gueye"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "28",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Diaga Sow"
+    },
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "66",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Lamine Gueye"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 3,
+   "scorer_rank": null,
+   "assist_rank": 5
+  },
+  {
+   "id": "sai-ismaila-coly",
+   "player": "Ismaïla Coly",
+   "team": "sai",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 3,
+     "date": "2026-09-26",
+     "kind": "assist",
+     "minute": "23",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-1",
+     "scorer": "Abdou Mbaye"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "65",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "4-1",
+     "scorer": "Abdou Diouf"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 2,
+   "scorer_rank": null,
+   "assist_rank": 19
+  },
+  {
+   "id": "tam-ousmane-diouf",
+   "player": "Ousmane Diouf",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 2,
+     "date": "2026-09-19",
+     "kind": "assist",
+     "minute": "4",
+     "opponent": "zig",
+     "venue": "home",
+     "score": "3-1",
+     "scorer": "Lamine Gueye"
+    },
+    {
+     "matchday": 5,
+     "date": "2026-10-10",
+     "kind": "assist",
+     "minute": "46",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Lamine Gueye"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 2,
+   "scorer_rank": null,
+   "assist_rank": 19
+  },
+  {
+   "id": "thi-serigne-thiam",
+   "player": "Serigne Thiam",
+   "team": "thi",
+   "goals": 0,
+   "pens": 0,
+   "assists": 2,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 1,
+     "date": "2026-09-12",
+     "kind": "assist",
+     "minute": "65",
+     "opponent": "mbo",
+     "venue": "away",
+     "score": "2-1",
+     "scorer": "Ousmane Gomis"
+    },
+    {
+     "matchday": 4,
+     "date": "2026-10-03",
+     "kind": "assist",
+     "minute": "24",
+     "opponent": "tam",
+     "venue": "away",
+     "score": "2-1",
+     "scorer": "Massamba Dione"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 2,
+   "scorer_rank": null,
+   "assist_rank": 19
+  },
+  {
+   "id": "dak-aliou-niang",
+   "player": "Aliou Niang",
+   "team": "dak",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "60",
+     "opponent": "mbo",
+     "venue": "home",
+     "score": "3-1",
+     "scorer": "Latyr Camara"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "kao-amadou-camara",
+   "player": "Amadou Camara",
+   "team": "kao",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "56",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "1-1",
+     "scorer": "Assane Camara"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "tou-cheikh-keita",
+   "player": "Cheikh Keita",
+   "team": "tou",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-11-07",
+     "kind": "assist",
+     "minute": "68",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "3-0",
+     "scorer": "Saliou Ba"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "mbo-demba-cisse",
+   "player": "Demba Cissé",
+   "team": "mbo",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-10-31",
+     "kind": "assist",
+     "minute": "27",
+     "opponent": "thi",
+     "venue": "away",
+     "score": "1-1",
+     "scorer": "Idy Keita"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "tou-gora-sane",
+   "player": "Gora Sané",
+   "team": "tou",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-10-17",
+     "kind": "assist",
+     "minute": "64",
+     "opponent": "thi",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Mor Ba"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "tam-malick-niang",
+   "player": "Malick Niang",
+   "team": "tam",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "71",
+     "opponent": "sai",
+     "venue": "home",
+     "score": "4-0",
+     "scorer": "Diaga Sow"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
+  },
+  {
+   "id": "zig-modou-fall",
+   "player": "Modou Fall",
+   "team": "zig",
+   "goals": 0,
+   "pens": 0,
+   "assists": 1,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-10-24",
+     "kind": "assist",
+     "minute": "67",
+     "opponent": "kao",
+     "venue": "home",
+     "score": "2-0",
+     "scorer": "Abdoulaye Sène"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 1,
+   "scorer_rank": null,
+   "assist_rank": 33
   }
  ]
 }
