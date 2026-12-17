@@ -1,17 +1,23 @@
 # Journée 6 — scores : Seneweb, « Ligue 1 (6e journée) : L'US Gorée reste leader, Essamaye s'offre le derby de la Casamance »,
-# Babacar Sene, 22 nov. 2026 ; dates et recoupement des scores : Score SN (score.sn), consulté le 17 déc. 2026.
-# Un seul buteur nommé par Seneweb.
+# Babacar Sene, 22 nov. 2026. Dates, buteurs et minutes : Score SN (score.sn), pages de match consultées le 17 déc. 2026.
+# Divergence : Seneweb donne le but de Joaquim Sagna à la 63e minute, Score SN à la 61e (c'est Score SN qui est retenu).
 
 journee 6
 date 2026-11-21
 Wally Daan 0-0 US Gorée
 Dakar Sacré-Coeur 1-1 Génération Foot
+  Génération Foot: Ibrahima Sory Sow 65'
+  Dakar Sacré-Coeur: Mor Talla Ka 93'
 
 date 2026-11-22
 Casa Sports 0-1 Essamaye FC
-  Essamaye FC: Joaquim Sagna 63'
+  Essamaye FC: Joaquim Sagna 61'
 Teungueth FC 0-0 Diambars de Saly
 La Linguère 0-1 AS Pikine
+  AS Pikine: Mbaye Niang 32'
 US Ouakam 0-1 ASC HLM
+  ASC HLM: Moussa Diallo 42'
 Guediawaye FC 1-0 ASC Jaraaf
+  Guediawaye FC: Abdou Manga 44'
 Stade de Mbour 0-1 AJEL
+  AJEL: Bouh Sidy Moctar Diallo 34' csc

@@ -1,13 +1,24 @@
-# Journée 8 — source : Score SN (score.sn), pages d'équipe, consultées le 17 déc. 2026.
+# Journée 8 — source : Score SN (score.sn), pages d'équipe et de match, consultées le 17 déc. 2026.
 journee 8
 date 2026-12-05
 Wally Daan 2-1 AS Pikine
+  Wally Daan: Mouhamadou Goudiaby 2', Mouhamed Tamba 32'
+  AS Pikine: Sekou Bakary Diedhiou 46'
 La Linguère 1-2 Dakar Sacré-Coeur
+  Dakar Sacré-Coeur: Seydou Ndiaye 32', Mouhamed Traoré 79'
+  La Linguère: Baba Ngom 35'
 
 date 2026-12-06
 ASC Jaraaf 2-1 US Gorée
+  US Gorée: Ousmane Mbengue 2'
+  ASC Jaraaf: Seydina Madione Mbaye 13', Moustapha Fané 93'
 US Ouakam 0-1 Diambars de Saly
+  Diambars de Saly: Mouhamed Diagne 36'
 Teungueth FC 1-2 Génération Foot
+  Génération Foot: Amady Ba Niamadio 10', Christiano J. Cabo 49'
+  Teungueth FC: Ibrahima Aidara 74'
 Guediawaye FC 1-1 ASC HLM
+  Guediawaye FC: Bernard Sow 15'
+  ASC HLM: Moussa Diallo 69'
 Casa Sports 0-0 AJEL
 Stade de Mbour 0-0 Essamaye FC

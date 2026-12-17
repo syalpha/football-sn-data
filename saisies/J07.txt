@@ -1,12 +1,21 @@
-# Journée 7 — source : Score SN (score.sn), pages d'équipe, consultées le 17 déc. 2026.
-# Contrôle : points et différence de buts des 8 premières équipes = classement affiché par Score SN.
+# Journée 7 — source : Score SN (score.sn), pages d'équipe et de match, consultées le 17 déc. 2026.
 journee 7
 date 2026-11-28
 US Gorée 1-1 Teungueth FC
+  US Gorée: Pape Cheikh Badiane 48'
+  Teungueth FC: Ibrahima Aidara 91'
 Diambars de Saly 0-0 ASC Jaraaf
 Génération Foot 3-0 Guediawaye FC
+  Génération Foot: Omar Diouf 51', Amady Ba Niamadio 55', Alioune Diop Dieng 83'
 ASC HLM 1-1 Wally Daan
+  ASC HLM: Papa Boubacar Sy 30'
+  Wally Daan: Mouhamed Tamba 41'
 AJEL 2-4 US Ouakam
+  US Ouakam: Mouhamed Soumah 11', Albert J. Boughazelli 14', Albert J. Boughazelli 23', Mouhamed Soumah 52'
+  AJEL: Mapathé Mbodj 37', Mansour Sidy Gaye 41'
 AS Pikine 0-0 Stade de Mbour
 Essamaye FC 0-1 La Linguère
+  La Linguère: Mamadou Diop 38'
 Dakar Sacré-Coeur 3-1 Casa Sports
+  Casa Sports: Aliou Diémé 48'
+  Dakar Sacré-Coeur: Seydou Ndiaye 58', Mouhamet Ndiaye 69', Mouhamed Traoré 71'

@@ -8,7 +8,7 @@
   "source_updated": "19 Nov 2026",
   "extra_sources": [
    {
-    "label": "Journées 6 à 9 : Score SN (score.sn), pages Ligue 1 2026-2027, équipes et matchs, consultées le 17 déc. 2026 (résultats, dates, 2 buteurs)",
+    "label": "Journées 6 à 9 : Score SN (score.sn), pages Ligue 1 2026-2027 (équipes et matchs), consultées le 17 déc. 2026 — résultats, dates, buteurs et minutes ; buteurs des journées 1 à 5 non disponibles",
     "url": "https://www.score.sn/competitions/ligue-1"
    },
    {
@@ -16,7 +16,7 @@
     "url": "https://www.seneweb.com/fr/news/Sport/ligue-1-6e-journee-lus-goree-reste-leader-essamaye-soffre-le-derby-de-la-casamance_n_999004363.html"
    }
   ],
-  "generated": "2026-12-17 13:26 UTC",
+  "generated": "2026-12-17 14:48 UTC",
   "matchdays": [
    1,
    2,
@@ -843,7 +843,22 @@
    "hg": 1,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "generation-foot",
+     "player": "Ibrahima Sory Sow",
+     "minute": "65",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Mor Talla Ka",
+     "minute": "93",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -863,7 +878,15 @@
    "hg": 0,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "as-pikine",
+     "player": "Mbaye Niang",
+     "minute": "32",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -877,7 +900,7 @@
     {
      "team": "essamaye-fc",
      "player": "Joaquim Sagna",
-     "minute": "63",
+     "minute": "61",
      "assist": "",
      "type": ""
     }
@@ -891,7 +914,15 @@
    "hg": 1,
    "ag": 0,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "guediawaye-fc",
+     "player": "Abdou Manga",
+     "minute": "44",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -901,7 +932,15 @@
    "hg": 0,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "ajel",
+     "player": "Bouh Sidy Moctar Diallo",
+     "minute": "34",
+     "assist": "",
+     "type": "og"
+    }
+   ]
   },
   {
    "matchday": 6,
@@ -921,7 +960,15 @@
    "hg": 0,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "asc-hlm",
+     "player": "Moussa Diallo",
+     "minute": "42",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -931,7 +978,50 @@
    "hg": 2,
    "ag": 4,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "us-ouakam",
+     "player": "Mouhamed Soumah",
+     "minute": "11",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "us-ouakam",
+     "player": "Albert J. Boughazelli",
+     "minute": "14",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "us-ouakam",
+     "player": "Albert J. Boughazelli",
+     "minute": "23",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "ajel",
+     "player": "Mapathé Mbodj",
+     "minute": "37",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "ajel",
+     "player": "Mansour Sidy Gaye",
+     "minute": "41",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "us-ouakam",
+     "player": "Mouhamed Soumah",
+     "minute": "52",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -951,7 +1041,22 @@
    "hg": 1,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "asc-hlm",
+     "player": "Papa Boubacar Sy",
+     "minute": "30",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "wally-daan",
+     "player": "Mouhamed Tamba",
+     "minute": "41",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -961,7 +1066,36 @@
    "hg": 3,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "casa-sports",
+     "player": "Aliou Diémé",
+     "minute": "48",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Seydou Ndiaye",
+     "minute": "58",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Mouhamet Ndiaye",
+     "minute": "69",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Mouhamed Traoré",
+     "minute": "71",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -981,7 +1115,15 @@
    "hg": 0,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "asc-la-linguere",
+     "player": "Mamadou Diop",
+     "minute": "38",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -991,7 +1133,29 @@
    "hg": 3,
    "ag": 0,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "generation-foot",
+     "player": "Omar Diouf",
+     "minute": "51",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "generation-foot",
+     "player": "Amady Ba Niamadio",
+     "minute": "55",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "generation-foot",
+     "player": "Alioune Diop Dieng",
+     "minute": "83",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 7,
@@ -1001,7 +1165,22 @@
    "hg": 1,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "us-goree",
+     "player": "Pape Cheikh Badiane",
+     "minute": "48",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "teungueth-fc",
+     "player": "Ibrahima Aidara",
+     "minute": "91",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1011,7 +1190,29 @@
    "hg": 1,
    "ag": 2,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Seydou Ndiaye",
+     "minute": "32",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "asc-la-linguere",
+     "player": "Baba Ngom",
+     "minute": "35",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "dakar-sacre-coeur",
+     "player": "Mouhamed Traoré",
+     "minute": "79",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1021,7 +1222,29 @@
    "hg": 2,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "wally-daan",
+     "player": "Mouhamadou Goudiaby",
+     "minute": "2",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "wally-daan",
+     "player": "Mouhamed Tamba",
+     "minute": "32",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "as-pikine",
+     "player": "Sekou Bakary Diedhiou",
+     "minute": "46",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1031,7 +1254,29 @@
    "hg": 2,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "us-goree",
+     "player": "Ousmane Mbengue",
+     "minute": "2",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "asc-jaraaf",
+     "player": "Seydina Madione Mbaye",
+     "minute": "13",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "asc-jaraaf",
+     "player": "Moustapha Fané",
+     "minute": "93",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1051,7 +1296,22 @@
    "hg": 1,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "guediawaye-fc",
+     "player": "Bernard Sow",
+     "minute": "15",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "asc-hlm",
+     "player": "Moussa Diallo",
+     "minute": "69",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1071,7 +1331,29 @@
    "hg": 1,
    "ag": 2,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "generation-foot",
+     "player": "Amady Ba Niamadio",
+     "minute": "10",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "generation-foot",
+     "player": "Christiano J. Cabo",
+     "minute": "49",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "teungueth-fc",
+     "player": "Ibrahima Aidara",
+     "minute": "74",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 8,
@@ -1081,7 +1363,15 @@
    "hg": 0,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "diambars-de-saly",
+     "player": "Mouhamed Diagne",
+     "minute": "36",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1091,7 +1381,29 @@
    "hg": 1,
    "ag": 2,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "asc-hlm",
+     "player": "Ibrahima Diop",
+     "minute": "20",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "as-pikine",
+     "player": "Lamine Corréa",
+     "minute": "28",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "as-pikine",
+     "player": "Malickou Ndoye",
+     "minute": "38",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1119,7 +1431,22 @@
    "hg": 2,
    "ag": 0,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "essamaye-fc",
+     "player": "Etchen Djedju",
+     "minute": "21",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "essamaye-fc",
+     "player": "Mamadou Aliou Yafa",
+     "minute": "95",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1129,7 +1456,15 @@
    "hg": 1,
    "ag": 0,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "generation-foot",
+     "player": "Omar Diouf",
+     "minute": "26",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1157,7 +1492,36 @@
    "hg": 2,
    "ag": 2,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "wally-daan",
+     "player": "Mouhamadou Goudiaby",
+     "minute": "4",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "wally-daan",
+     "player": "Alioune Ndione",
+     "minute": "18",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "guediawaye-fc",
+     "player": "Saliou Gueye",
+     "minute": "34",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "guediawaye-fc",
+     "player": "Saliou Gueye",
+     "minute": "71",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1167,7 +1531,22 @@
    "hg": 1,
    "ag": 1,
    "played": true,
-   "goals": []
+   "goals": [
+    {
+     "team": "teungueth-fc",
+     "player": "Mohamed Ben Diouf",
+     "minute": "53",
+     "assist": "",
+     "type": ""
+    },
+    {
+     "team": "ajel",
+     "player": "Baye Meissa Ndoye",
+     "minute": "57",
+     "assist": "",
+     "type": ""
+    }
+   ]
   },
   {
    "matchday": 9,
@@ -1374,7 +1753,7 @@
  "stats": {
   "played": 72,
   "goals": 119,
-  "goals_recorded": 3,
+  "goals_recorded": 54,
   "goals_per_match": 1.65,
   "home_wins_pct": 35,
   "draws_pct": 40,
@@ -1493,17 +1872,73 @@
  },
  "scorers": [
   {
-   "player": "Alassane Ngom",
-   "team": "diambars-de-saly",
-   "goals": 1,
+   "player": "Albert J. Boughazelli",
+   "team": "us-ouakam",
+   "goals": 2,
    "pens": 0,
    "assists": 0,
    "rank": 1
   },
   {
-   "player": "Joaquim Sagna",
-   "team": "essamaye-fc",
-   "goals": 1,
+   "player": "Amady Ba Niamadio",
+   "team": "generation-foot",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Ibrahima Aidara",
+   "team": "teungueth-fc",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Mouhamadou Goudiaby",
+   "team": "wally-daan",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Mouhamed Soumah",
+   "team": "us-ouakam",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Mouhamed Tamba",
+   "team": "wally-daan",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Mouhamed Traoré",
+   "team": "dakar-sacre-coeur",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Moussa Diallo",
+   "team": "asc-hlm",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Omar Diouf",
+   "team": "generation-foot",
+   "goals": 2,
    "pens": 0,
    "assists": 0,
    "rank": 1
@@ -1511,14 +1946,745 @@
   {
    "player": "Pape Cheikh Badiane",
    "team": "us-goree",
-   "goals": 1,
+   "goals": 2,
    "pens": 0,
    "assists": 0,
    "rank": 1
+  },
+  {
+   "player": "Saliou Gueye",
+   "team": "guediawaye-fc",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Seydou Ndiaye",
+   "team": "dakar-sacre-coeur",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "rank": 1
+  },
+  {
+   "player": "Abdou Manga",
+   "team": "guediawaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Alassane Ngom",
+   "team": "diambars-de-saly",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Aliou Diémé",
+   "team": "casa-sports",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Alioune Diop Dieng",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Alioune Ndione",
+   "team": "wally-daan",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Baba Ngom",
+   "team": "asc-la-linguere",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Baye Meissa Ndoye",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Bernard Sow",
+   "team": "guediawaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Christiano J. Cabo",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Etchen Djedju",
+   "team": "essamaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Ibrahima Diop",
+   "team": "asc-hlm",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Ibrahima Sory Sow",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Joaquim Sagna",
+   "team": "essamaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Lamine Corréa",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Malickou Ndoye",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mamadou Aliou Yafa",
+   "team": "essamaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mamadou Diop",
+   "team": "asc-la-linguere",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mansour Sidy Gaye",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mapathé Mbodj",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mbaye Niang",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mohamed Ben Diouf",
+   "team": "teungueth-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mor Talla Ka",
+   "team": "dakar-sacre-coeur",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mouhamed Diagne",
+   "team": "diambars-de-saly",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Mouhamet Ndiaye",
+   "team": "dakar-sacre-coeur",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Moustapha Fané",
+   "team": "asc-jaraaf",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Ousmane Mbengue",
+   "team": "us-goree",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Papa Boubacar Sy",
+   "team": "asc-hlm",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Sekou Bakary Diedhiou",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
+  },
+  {
+   "player": "Seydina Madione Mbaye",
+   "team": "asc-jaraaf",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "rank": 13
   }
  ],
  "assisters": [],
  "players": [
+  {
+   "id": "us-ouakam-albert-j-boughazelli",
+   "player": "Albert J. Boughazelli",
+   "team": "us-ouakam",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "14",
+     "opponent": "ajel",
+     "venue": "away",
+     "score": "4-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "23",
+     "opponent": "ajel",
+     "venue": "away",
+     "score": "4-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "generation-foot-amady-ba-niamadio",
+   "player": "Amady Ba Niamadio",
+   "team": "generation-foot",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "55",
+     "opponent": "guediawaye-fc",
+     "venue": "home",
+     "score": "3-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "10",
+     "opponent": "teungueth-fc",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "teungueth-fc-ibrahima-aidara",
+   "player": "Ibrahima Aidara",
+   "team": "teungueth-fc",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "91",
+     "opponent": "us-goree",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "74",
+     "opponent": "generation-foot",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "wally-daan-mouhamadou-goudiaby",
+   "player": "Mouhamadou Goudiaby",
+   "team": "wally-daan",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "2",
+     "opponent": "as-pikine",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "4",
+     "opponent": "guediawaye-fc",
+     "venue": "home",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "us-ouakam-mouhamed-soumah",
+   "player": "Mouhamed Soumah",
+   "team": "us-ouakam",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "11",
+     "opponent": "ajel",
+     "venue": "away",
+     "score": "4-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "52",
+     "opponent": "ajel",
+     "venue": "away",
+     "score": "4-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "wally-daan-mouhamed-tamba",
+   "player": "Mouhamed Tamba",
+   "team": "wally-daan",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "41",
+     "opponent": "asc-hlm",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "as-pikine",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "dakar-sacre-coeur-mouhamed-traore",
+   "player": "Mouhamed Traoré",
+   "team": "dakar-sacre-coeur",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "71",
+     "opponent": "casa-sports",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "79",
+     "opponent": "asc-la-linguere",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-hlm-moussa-diallo",
+   "player": "Moussa Diallo",
+   "team": "asc-hlm",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-22",
+     "kind": "goal",
+     "minute": "42",
+     "opponent": "us-ouakam",
+     "venue": "away",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "69",
+     "opponent": "guediawaye-fc",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "generation-foot-omar-diouf",
+   "player": "Omar Diouf",
+   "team": "generation-foot",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "51",
+     "opponent": "guediawaye-fc",
+     "venue": "home",
+     "score": "3-0",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "26",
+     "opponent": "stade-de-mbour",
+     "venue": "home",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "us-goree-pape-cheikh-badiane",
+   "player": "Pape Cheikh Badiane",
+   "team": "us-goree",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "48",
+     "opponent": "teungueth-fc",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "42",
+     "opponent": "casa-sports",
+     "venue": "home",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "guediawaye-fc-saliou-gueye",
+   "player": "Saliou Gueye",
+   "team": "guediawaye-fc",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "34",
+     "opponent": "wally-daan",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "71",
+     "opponent": "wally-daan",
+     "venue": "away",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "dakar-sacre-coeur-seydou-ndiaye",
+   "player": "Seydou Ndiaye",
+   "team": "dakar-sacre-coeur",
+   "goals": 2,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "58",
+     "opponent": "casa-sports",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": ""
+    },
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "asc-la-linguere",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 2,
+   "best_streak": 2,
+   "contributions": 2,
+   "scorer_rank": 1,
+   "assist_rank": null
+  },
+  {
+   "id": "guediawaye-fc-abdou-manga",
+   "player": "Abdou Manga",
+   "team": "guediawaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-22",
+     "kind": "goal",
+     "minute": "44",
+     "opponent": "asc-jaraaf",
+     "venue": "home",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
   {
    "id": "diambars-de-saly-alassane-ngom",
    "player": "Alassane Ngom",
@@ -1543,7 +2709,277 @@
    "matches_scored": 1,
    "best_streak": 1,
    "contributions": 1,
-   "scorer_rank": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "casa-sports-aliou-dieme",
+   "player": "Aliou Diémé",
+   "team": "casa-sports",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "48",
+     "opponent": "dakar-sacre-coeur",
+     "venue": "away",
+     "score": "1-3",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "generation-foot-alioune-diop-dieng",
+   "player": "Alioune Diop Dieng",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "83",
+     "opponent": "guediawaye-fc",
+     "venue": "home",
+     "score": "3-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "wally-daan-alioune-ndione",
+   "player": "Alioune Ndione",
+   "team": "wally-daan",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "18",
+     "opponent": "guediawaye-fc",
+     "venue": "home",
+     "score": "2-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-la-linguere-baba-ngom",
+   "player": "Baba Ngom",
+   "team": "asc-la-linguere",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "35",
+     "opponent": "dakar-sacre-coeur",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "ajel-baye-meissa-ndoye",
+   "player": "Baye Meissa Ndoye",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-13",
+     "kind": "goal",
+     "minute": "57",
+     "opponent": "teungueth-fc",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "guediawaye-fc-bernard-sow",
+   "player": "Bernard Sow",
+   "team": "guediawaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "15",
+     "opponent": "asc-hlm",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "generation-foot-christiano-j-cabo",
+   "player": "Christiano J. Cabo",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "49",
+     "opponent": "teungueth-fc",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "essamaye-fc-etchen-djedju",
+   "player": "Etchen Djedju",
+   "team": "essamaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "21",
+     "opponent": "us-ouakam",
+     "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-hlm-ibrahima-diop",
+   "player": "Ibrahima Diop",
+   "team": "asc-hlm",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "20",
+     "opponent": "as-pikine",
+     "venue": "home",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "generation-foot-ibrahima-sory-sow",
+   "player": "Ibrahima Sory Sow",
+   "team": "generation-foot",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-21",
+     "kind": "goal",
+     "minute": "65",
+     "opponent": "dakar-sacre-coeur",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
    "assist_rank": null
   },
   {
@@ -1559,7 +2995,7 @@
      "matchday": 6,
      "date": "2026-11-22",
      "kind": "goal",
-     "minute": "63",
+     "minute": "61",
      "opponent": "casa-sports",
      "venue": "away",
      "score": "1-0",
@@ -1570,13 +3006,13 @@
    "matches_scored": 1,
    "best_streak": 1,
    "contributions": 1,
-   "scorer_rank": 1,
+   "scorer_rank": 13,
    "assist_rank": null
   },
   {
-   "id": "us-goree-pape-cheikh-badiane",
-   "player": "Pape Cheikh Badiane",
-   "team": "us-goree",
+   "id": "as-pikine-lamine-correa",
+   "player": "Lamine Corréa",
+   "team": "as-pikine",
    "goals": 1,
    "pens": 0,
    "assists": 0,
@@ -1586,9 +3022,90 @@
      "matchday": 9,
      "date": "2026-12-12",
      "kind": "goal",
-     "minute": "42",
-     "opponent": "casa-sports",
+     "minute": "28",
+     "opponent": "asc-hlm",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "as-pikine-malickou-ndoye",
+   "player": "Malickou Ndoye",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "38",
+     "opponent": "asc-hlm",
+     "venue": "away",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "essamaye-fc-mamadou-aliou-yafa",
+   "player": "Mamadou Aliou Yafa",
+   "team": "essamaye-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-12",
+     "kind": "goal",
+     "minute": "95",
+     "opponent": "us-ouakam",
      "venue": "home",
+     "score": "2-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-la-linguere-mamadou-diop",
+   "player": "Mamadou Diop",
+   "team": "asc-la-linguere",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "38",
+     "opponent": "essamaye-fc",
+     "venue": "away",
      "score": "1-0",
      "pen": false,
      "assist": ""
@@ -1597,7 +3114,356 @@
    "matches_scored": 1,
    "best_streak": 1,
    "contributions": 1,
-   "scorer_rank": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "ajel-mansour-sidy-gaye",
+   "player": "Mansour Sidy Gaye",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "41",
+     "opponent": "us-ouakam",
+     "venue": "home",
+     "score": "2-4",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "ajel-mapathe-mbodj",
+   "player": "Mapathé Mbodj",
+   "team": "ajel",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "37",
+     "opponent": "us-ouakam",
+     "venue": "home",
+     "score": "2-4",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "as-pikine-mbaye-niang",
+   "player": "Mbaye Niang",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-22",
+     "kind": "goal",
+     "minute": "32",
+     "opponent": "asc-la-linguere",
+     "venue": "away",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "teungueth-fc-mohamed-ben-diouf",
+   "player": "Mohamed Ben Diouf",
+   "team": "teungueth-fc",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 9,
+     "date": "2026-12-13",
+     "kind": "goal",
+     "minute": "53",
+     "opponent": "ajel",
+     "venue": "away",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "dakar-sacre-coeur-mor-talla-ka",
+   "player": "Mor Talla Ka",
+   "team": "dakar-sacre-coeur",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-21",
+     "kind": "goal",
+     "minute": "93",
+     "opponent": "generation-foot",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "diambars-de-saly-mouhamed-diagne",
+   "player": "Mouhamed Diagne",
+   "team": "diambars-de-saly",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "36",
+     "opponent": "us-ouakam",
+     "venue": "away",
+     "score": "1-0",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "dakar-sacre-coeur-mouhamet-ndiaye",
+   "player": "Mouhamet Ndiaye",
+   "team": "dakar-sacre-coeur",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "69",
+     "opponent": "casa-sports",
+     "venue": "home",
+     "score": "3-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-jaraaf-moustapha-fane",
+   "player": "Moustapha Fané",
+   "team": "asc-jaraaf",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "93",
+     "opponent": "us-goree",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "us-goree-ousmane-mbengue",
+   "player": "Ousmane Mbengue",
+   "team": "us-goree",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "2",
+     "opponent": "asc-jaraaf",
+     "venue": "away",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-hlm-papa-boubacar-sy",
+   "player": "Papa Boubacar Sy",
+   "team": "asc-hlm",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 7,
+     "date": "2026-11-28",
+     "kind": "goal",
+     "minute": "30",
+     "opponent": "wally-daan",
+     "venue": "home",
+     "score": "1-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "as-pikine-sekou-bakary-diedhiou",
+   "player": "Sekou Bakary Diedhiou",
+   "team": "as-pikine",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-05",
+     "kind": "goal",
+     "minute": "46",
+     "opponent": "wally-daan",
+     "venue": "away",
+     "score": "1-2",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "asc-jaraaf-seydina-madione-mbaye",
+   "player": "Seydina Madione Mbaye",
+   "team": "asc-jaraaf",
+   "goals": 1,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 0,
+   "log": [
+    {
+     "matchday": 8,
+     "date": "2026-12-06",
+     "kind": "goal",
+     "minute": "13",
+     "opponent": "us-goree",
+     "venue": "home",
+     "score": "2-1",
+     "pen": false,
+     "assist": ""
+    }
+   ],
+   "matches_scored": 1,
+   "best_streak": 1,
+   "contributions": 1,
+   "scorer_rank": 13,
+   "assist_rank": null
+  },
+  {
+   "id": "stade-de-mbour-bouh-sidy-moctar-diallo",
+   "player": "Bouh Sidy Moctar Diallo",
+   "team": "stade-de-mbour",
+   "goals": 0,
+   "pens": 0,
+   "assists": 0,
+   "own_goals": 1,
+   "log": [
+    {
+     "matchday": 6,
+     "date": "2026-11-22",
+     "kind": "og",
+     "minute": "34",
+     "opponent": "ajel",
+     "venue": "home",
+     "score": "0-1"
+    }
+   ],
+   "matches_scored": 0,
+   "best_streak": 0,
+   "contributions": 0,
+   "scorer_rank": null,
    "assist_rank": null
   }
  ],
@@ -1647,7 +3513,7 @@
    "top_scorer": {
     "id": "us-goree-pape-cheikh-badiane",
     "player": "Pape Cheikh Badiane",
-    "goals": 1
+    "goals": 2
    }
   },
   "asc-jaraaf": {
@@ -1692,7 +3558,11 @@
     "venue": "away",
     "score": "3-1"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "asc-jaraaf-moustapha-fane",
+    "player": "Moustapha Fané",
+    "goals": 1
+   }
   },
   "asc-hlm": {
    "rank": 5,
@@ -1736,7 +3606,11 @@
     "venue": "home",
     "score": "3-2"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "asc-hlm-moussa-diallo",
+    "player": "Moussa Diallo",
+    "goals": 2
+   }
   },
   "ajel": {
    "rank": 6,
@@ -1780,7 +3654,11 @@
     "venue": "away",
     "score": "1-0"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "ajel-baye-meissa-ndoye",
+    "player": "Baye Meissa Ndoye",
+    "goals": 1
+   }
   },
   "diambars-de-saly": {
    "rank": 2,
@@ -1872,7 +3750,11 @@
     "venue": "home",
     "score": "2-1"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "guediawaye-fc-saliou-gueye",
+    "player": "Saliou Gueye",
+    "goals": 2
+   }
   },
   "wally-daan": {
    "rank": 7,
@@ -1916,7 +3798,11 @@
     "venue": "away",
     "score": "3-1"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "wally-daan-mouhamadou-goudiaby",
+    "player": "Mouhamadou Goudiaby",
+    "goals": 2
+   }
   },
   "as-pikine": {
    "rank": 8,
@@ -1960,7 +3846,11 @@
     "venue": "home",
     "score": "2-1"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "as-pikine-lamine-correa",
+    "player": "Lamine Corréa",
+    "goals": 1
+   }
   },
   "generation-foot": {
    "rank": 4,
@@ -2004,7 +3894,11 @@
     "venue": "home",
     "score": "3-0"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "generation-foot-amady-ba-niamadio",
+    "player": "Amady Ba Niamadio",
+    "goals": 2
+   }
   },
   "teungueth-fc": {
    "rank": 12,
@@ -2048,7 +3942,11 @@
     "venue": "home",
     "score": "1-0"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "teungueth-fc-ibrahima-aidara",
+    "player": "Ibrahima Aidara",
+    "goals": 2
+   }
   },
   "essamaye-fc": {
    "rank": 10,
@@ -2093,8 +3991,8 @@
     "score": "2-0"
    },
    "top_scorer": {
-    "id": "essamaye-fc-joaquim-sagna",
-    "player": "Joaquim Sagna",
+    "id": "essamaye-fc-etchen-djedju",
+    "player": "Etchen Djedju",
     "goals": 1
    }
   },
@@ -2140,7 +4038,11 @@
     "venue": "home",
     "score": "1-0"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "asc-la-linguere-baba-ngom",
+    "player": "Baba Ngom",
+    "goals": 1
+   }
   },
   "dakar-sacre-coeur": {
    "rank": 11,
@@ -2184,7 +4086,11 @@
     "venue": "home",
     "score": "3-1"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "dakar-sacre-coeur-mouhamed-traore",
+    "player": "Mouhamed Traoré",
+    "goals": 2
+   }
   },
   "casa-sports": {
    "rank": 16,
@@ -2223,7 +4129,11 @@
    "unbeaten_streak": 2,
    "win_streak": 0,
    "biggest_win": null,
-   "top_scorer": null
+   "top_scorer": {
+    "id": "casa-sports-aliou-dieme",
+    "player": "Aliou Diémé",
+    "goals": 1
+   }
   },
   "stade-de-mbour": {
    "rank": 15,
@@ -2306,7 +4216,11 @@
     "venue": "away",
     "score": "4-2"
    },
-   "top_scorer": null
+   "top_scorer": {
+    "id": "us-ouakam-albert-j-boughazelli",
+    "player": "Albert J. Boughazelli",
+    "goals": 2
+   }
   }
  }
 }

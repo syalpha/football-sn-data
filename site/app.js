@@ -132,7 +132,9 @@ function exportTablePng() {
 }
 
 function exportScorersPng(list, teamName) {
-  const f = drawFrame("Meilleurs buteurs", `${D.meta.competition} · ${teamName || "toutes les équipes"} · après la J${D.meta.current_matchday}`);
+  const partial = D.stats.goals_recorded < D.stats.goals; // buts pas tous détaillés : le dire sur l'image partagée
+  const f = drawFrame(partial ? "Buteurs · classement partiel" : "Meilleurs buteurs",
+    `${D.meta.competition} · ${teamName || "toutes les équipes"} · ${partial ? `${D.stats.goals_recorded} buts sur ${D.stats.goals} détaillés` : `après la J${D.meta.current_matchday}`}`);
   drawRows(f, list.slice(0, 10).map((p) => ({
     rank: p.rank, label: p.player, sub: D.teams[p.team].name, color: D.teams[p.team].color,
     cols: [String(p.assists), String(p.goals)],
@@ -287,7 +289,7 @@ function renderScorers() {
   select.addEventListener("change", draw);
   fill(root, 
     el("div", { class: "toolbar" }, el("h2", {}, "Buteurs"), select),
-    el("p", { class: "note coverage" }, `Buts détaillés : ${st.goals_recorded} sur ${st.goals} (${pct} %). Les contre son camp sont comptés pour l'équipe, pas pour le joueur.`),
+    el("p", { class: "note coverage" }, `Buts détaillés : ${st.goals_recorded} sur ${st.goals} (${pct} %).${st.goals_recorded < st.goals ? " Classement partiel : seuls les buts détaillés sont comptés." : ""} Les contre son camp sont comptés pour l'équipe, pas pour le joueur.`),
     out);
   draw();
 }
