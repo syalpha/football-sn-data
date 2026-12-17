@@ -1,9 +1,17 @@
 id,name,short,city,color
-dak,Dakar Océan FC,DAK,Dakar,#1f77b4
-thi,Thiès Rail Club,THI,Thiès,#d62728
-sai,Saint-Louis Lagune,STL,Saint-Louis,#2ca02c
-tou,Touba Étoile,TOU,Touba,#9467bd
-kao,Kaolack Sel FC,KAO,Kaolack,#e08a00
-zig,Ziguinchor Casamance,ZIG,Ziguinchor,#17becf
-mbo,Mbour Petite-Côte,MBO,Mbour,#8c564b
-tam,Tambacounda Savane,TAM,Tambacounda,#e377c2
+us-goree,US Gorée,GOR,,#1f77b4
+asc-jaraaf,ASC Jaraaf,JAR,,#d62728
+asc-hlm,ASC HLM,HLM,Dakar,#2ca02c
+ajel,AJEL,AJE,Rufisque,#9467bd
+diambars-de-saly,Diambars de Saly,DIA,,#e08a00
+guediawaye-fc,Guédiawaye FC,GUE,,#17becf
+wally-daan,Wally Daan,WAL,Thiès,#8c564b
+as-pikine,AS Pikine,PIK,,#e377c2
+generation-foot,Génération Foot,GEN,,#7f7f7f
+teungueth-fc,Teunguéth FC,TEU,,#bcbd22
+essamaye-fc,Essamaye FC,ESS,Ziguinchor,#0b5394
+asc-la-linguere,ASC La Linguère,LIN,Saint-Louis,#a61c00
+dakar-sacre-coeur,Dakar Sacré-Cœur,SAC,,#38761d
+casa-sports,Casa Sports,CAS,Ziguinchor,#674ea7
+stade-de-mbour,Stade de Mbour,MBO,,#b45f06
+us-ouakam,US Ouakam,OUA,,#134f5c

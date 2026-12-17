@@ -1,6 +1,8 @@
 {
-  "competition": "Championnat de démonstration",
-  "season": "2026-27 (DÉMO)",
-  "demo": true,
-  "source": "Données fictives générées par scripts/make_demo.py"
+  "competition": "Ligue 1 Sénégal",
+  "season": "2026-27",
+  "demo": false,
+  "source": "RSSSF (Rec.Sport.Soccer Statistics Foundation) — Karel Stokkermans, « Senegal 2026/27 »",
+  "source_url": "https://rsssf.org/tabless/sene2027.html",
+  "source_updated": "19 Nov 2026"
 }

@@ -159,6 +159,7 @@ def load_goals(matches, path=DATA / "goals.csv"):
 
 def fold(text):
     """Clé de comparaison : sans accents, sans casse."""
+    text = text.replace("œ", "oe").replace("Œ", "OE").replace("æ", "ae").replace("Æ", "AE")  # ligatures : « Cœur » = « Coeur »
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
 
 
@@ -432,6 +433,8 @@ def build(teams_path=DATA / "teams.csv", matches_path=DATA / "matches.csv", meta
             "season": meta.get("season", ""),
             "demo": bool(meta.get("demo", False)),
             "source": meta.get("source", ""),
+            "source_url": meta.get("source_url", ""),
+            "source_updated": meta.get("source_updated", ""),
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "matchdays": all_mds,
             "current_matchday": max(played_mds) if played_mds else (all_mds[0] if all_mds else 1),

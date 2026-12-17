@@ -3,7 +3,7 @@
 
 Usage :
     python3 scripts/init_real.py --competition "Nom du championnat" --season "2026-27" \\
-        --source "Fédération / site officiel" --equipes "Équipe A; Équipe B; Équipe C" --oui
+        --source "Fédération / site officiel" --equipes "Équipe A; Équipe B (Ville); Équipe C" --oui
 
 Ce que fait le script (uniquement si les données actuelles sont celles de la démo) :
 - écrit data/meta.json avec "demo": false et votre source ;
@@ -15,6 +15,7 @@ Sans --oui, il montre seulement ce qu'il ferait. Sur de vraies données (demo=fa
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -28,27 +29,65 @@ PALETTE = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#e08a00", "#17becf", "#8
            "#cc0000", "#3d85c6", "#6aa84f", "#c27ba0"]
 
 
+# mots trop génériques pour fabriquer un sigle (« ASC Jaraaf » -> JAR, pas ASC)
+GENERIC = {"as", "asc", "us", "fc", "sc", "ac", "cf", "usc", "club", "stade", "dakar", "de", "du", "des", "la", "le", "les", "et", "d", "l"}
+
+
+def short_code(name):
+    words = [w for w in re.split(r"[^a-z0-9]+", fold(name)) if w]
+    pick = [w for w in words if w not in GENERIC] or words
+    return (pick[0] if pick else "eq").upper()[:3]
+
+
 def make_teams(names):
-    """[(id, name, short, city, color)] à partir d'une liste de noms ; ids et sigles uniques."""
-    names = [" ".join(n.split()) for n in names if n.strip()]
-    if len(names) < 2:
+    """[(id, name, short, city, color)] à partir de noms ; « Nom (Ville) » renseigne la ville. Ids et sigles uniques."""
+    parsed = []
+    for raw in names:
+        raw = " ".join(raw.split())
+        if not raw:
+            continue
+        m = re.match(r"^(.*?)\s*\(([^)]+)\)$", raw)
+        parsed.append((m.group(1).strip(), m.group(2).strip()) if m and m.group(1).strip() else (raw, ""))
+    if len(parsed) < 2:
         raise DataError("indiquez au moins 2 équipes avec --equipes \"A; B; ...\"")
-    if len({fold(n) for n in names}) != len(names):
+    if len({fold(n) for n, _ in parsed}) != len(parsed):
         raise DataError("deux équipes ont le même nom")
     ids, shorts, rows = set(), set(), []
-    for i, name in enumerate(names):
+    for i, (name, city) in enumerate(parsed):
         base = slugify(name)[:20].strip("-") or "equipe"
         tid, k = base, 2
         while tid in ids:
             tid, k = f"{base}-{k}", k + 1
         ids.add(tid)
-        letters = "".join(c for c in fold(name) if c.isalnum()).upper()
-        short, k = letters[:3] or "EQ", 2
+        short, k = short_code(name), 2
         while short in shorts:
-            short, k = f"{letters[:2]}{k}", k + 1
+            short, k = f"{short[:2]}{k}", k + 1
         shorts.add(short)
-        rows.append((tid, name, short, "", PALETTE[i % len(PALETTE)]))
+        rows.append((tid, name, short, city, PALETTE[i % len(PALETTE)]))
     return rows
+
+
+def write_season(data, competition, season, source, teams, source_url="", extra_meta=None):
+    """Écrit meta.json, teams.csv et des matches.csv / goals.csv vides (en-têtes seulement)."""
+    data = Path(data)
+    meta = {"competition": competition, "season": season, "demo": False, "source": source}
+    if source_url:
+        meta["source_url"] = source_url
+    meta.update(extra_meta or {})
+    (data / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with open(data / "teams.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id", "name", "short", "city", "color"])
+        w.writerows(teams)
+    for name, cols in (("matches.csv", ["matchday", "date", "home", "away", "home_goals", "away_goals"]),
+                       ("goals.csv", ["matchday", "home", "away", "team", "player", "minute", "assist", "type"])):
+        with open(data / name, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerow(cols)
+
+
+def is_demo(data):
+    meta_path = Path(data) / "meta.json"
+    return json.loads(meta_path.read_text(encoding="utf-8")).get("demo", False) if meta_path.exists() else True
 
 
 def main(argv=None):
@@ -63,9 +102,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     data = Path(args.data_dir)
     try:
-        meta_path = data / "meta.json"
-        current_demo = json.loads(meta_path.read_text(encoding="utf-8")).get("demo", False) if meta_path.exists() else True
-        if not current_demo and not args.force:
+        if not is_demo(data) and not args.force:
             raise DataError("data/meta.json indique déjà des données réelles (demo=false) : je ne les écrase pas. "
                             "Ajoutez --force si c'est vraiment voulu (pensez à une sauvegarde).")
         teams = make_teams(args.equipes.split(";")) if args.equipes.strip() else []
@@ -85,17 +122,7 @@ def main(argv=None):
         print("\nRien n'a été écrit. Relancez avec --oui pour confirmer.")
         return 0
 
-    (data / "meta.json").write_text(json.dumps({
-        "competition": args.competition, "season": args.season, "demo": False, "source": args.source,
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    with open(data / "teams.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["id", "name", "short", "city", "color"])
-        w.writerows(teams)
-    for name, cols in (("matches.csv", ["matchday", "date", "home", "away", "home_goals", "away_goals"]),
-                       ("goals.csv", ["matchday", "home", "away", "team", "player", "minute", "assist", "type"])):
-        with open(data / name, "w", encoding="utf-8", newline="") as f:
-            csv.writer(f, lineterminator="\n").writerow(cols)
+    write_season(data, args.competition, args.season, args.source, teams)
     print("\nÉcrit. Prochaines étapes :")
     if not teams:
         print("  1. remplissez data/teams.csv (id, name, short, city, color)")

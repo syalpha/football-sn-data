@@ -1,0 +1,13 @@
+# Importé de RSSSF — Senegal 2026/27 — mis à jour le 19 Nov 2026
+# https://rsssf.org/tabless/sene2027.html
+journee 1
+date 2026-10-17
+Génération Foot 3-0 Pikine
+Wally Daan 0-0 Stade de Mbour
+Guédiawaye 2-1 Sacré-Cœur
+HLM 2-2 Casa Sports
+Jaraaf 1-1 AJEL
+Gorée 2-0 Linguère
+Essamaye 0-1 Diambars
+date 2026-11-05
+Teunguéth 1-0 Ouakam

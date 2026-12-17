@@ -628,6 +628,22 @@ function setupTabs() {
   route();
 }
 
+// Attribution de la source (exigée par la licence RSSSF) : texte + lien cliquable uniquement pour une URL http(s).
+function renderSource(meta) {
+  const box = document.getElementById("source");
+  if (!meta.source || meta.demo) return;
+  const kids = [`Source des données : ${meta.source}`];
+  if (/^https?:\/\//.test(meta.source_url || "")) {
+    const a = document.createElement("a");
+    a.href = meta.source_url; a.textContent = meta.source_url; a.rel = "noopener noreferrer";
+    kids.push(" (", a, ")");
+  }
+  if (meta.source_updated) kids.push(` — document mis à jour le ${meta.source_updated}`);
+  kids.push(".");
+  box.replaceChildren(...kids);
+  box.hidden = false;
+}
+
 async function main() {
   try {
     const res = await fetch("data.json", { cache: "no-cache" });
@@ -637,6 +653,7 @@ async function main() {
     document.getElementById("season").textContent = D.meta.season;
     document.getElementById("demo-banner").hidden = !D.meta.demo;
     document.getElementById("generated").textContent = `Mis à jour le ${D.meta.generated}.`;
+    renderSource(D.meta);
     document.title = `${D.meta.competition} — Football SN Data`;
     PLAYER_ID = new Map(D.players.map((p) => [`${p.team}|${p.player}`, p.id]));
     renderTable(); renderMatchday(); renderScorers(); renderStats(); renderTeam(); setupTabs();

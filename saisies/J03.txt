@@ -1,0 +1,14 @@
+# Importé de RSSSF — Senegal 2026/27 — mis à jour le 19 Nov 2026
+# https://rsssf.org/tabless/sene2027.html
+journee 3
+date 2026-10-30
+HLM 3-2 Stade de Mbour
+date 2026-11-01
+Génération Foot 0-0 Linguère
+Essamaye 0-0 Sacré-Cœur
+Guédiawaye 0-0 Casa Sports
+AJEL 0-0 Diambars
+Jaraaf 1-0 Wally Daan
+Pikine 1-1 Teunguéth
+date 2026-11-02
+Gorée 2-0 Ouakam

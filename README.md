@@ -83,7 +83,16 @@ Vous pouvez aussi éditer `data/*.csv` à la main puis lancer `python3 scripts/b
 Le site fonctionne dès l'étape 1 : sans match joué, il affiche le classement par ordre alphabétique avec un message explicatif ; avec le calendrier seul, l'onglet Journées montre les matchs « à jouer ». Les statistiques, les exports PNG et les comparaisons se remplissent avec les premiers résultats.
 
 ### Où trouver les vraies données
-Je n'ai pas pu en récupérer automatiquement. Les pistes : les calendriers et résultats officiels de la fédération et de la ligue, la presse sportive locale, et la saisie manuelle après chaque journée (quelques minutes pour 8 matchs). Vérifiez les conditions d'utilisation de toute source avant de la réutiliser, et citez-la avec `--source` (ou dans `meta.json`).
+**Import automatique depuis RSSSF** (Rec.Sport.Soccer Statistics Foundation), qui publie le championnat sénégalais en texte :
+```bash
+python3 scripts/import_rsssf.py https://rsssf.org/tabless/sene2027.html --competition "Ligue 1 Sénégal" --init
+```
+Ajoutez `--dry-run` pour tout contrôler sans rien écrire. L'importeur :
+- extrait équipes, villes, dates et scores, et **recalcule le classement pour le comparer au tableau du document** (J, G, N, P, BP, BC, Pts) ; au moindre écart, rien n'est écrit ;
+- conserve une copie brute dans `data/sources/` et génère `saisies/J01.txt`… ;
+- renseigne la source, l'auteur, la date de mise à jour et l'URL dans `data/meta.json` ; le site les affiche en pied de page (la licence RSSSF exige de citer l'auteur).
+
+Limites : le document ne contient **ni buteurs ni passeurs** (onglets Buteurs et Joueurs vides tant que vous ne remplissez pas `data/goals.csv`) et n'est à jour que jusqu'à sa date de mise à jour (19 nov. 2026, 5 journées). Pour rafraîchir, relancez la commande avec `--force`. Au-delà, la saisie manuelle (`scripts/saisie.py`) reste possible ; vérifiez les conditions d'utilisation de toute autre source avant de la réutiliser.
 
 ## Mise en ligne (GitHub Pages)
 Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie `site/` à chaque push sur `main`.
@@ -91,9 +100,10 @@ Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie 
 
 ## Organisation du dépôt
 ```
-data/        teams.csv, matches.csv, goals.csv, meta.json  (vos données)
+data/        teams.csv, matches.csv, goals.csv, meta.json  (vos données), sources/ (copie brute importée)
 scripts/     build.py (CSV -> site/data.json), saisie.py (saisie texte / calendrier CSV),
-             init_real.py (passage de la démo à une vraie saison), make_demo.py (données fictives)
+             init_real.py (passage de la démo à une vraie saison), import_rsssf.py (import RSSSF vérifié),
+             make_demo.py (données fictives)
 templates/   journee.txt (modèle de saisie), calendrier.csv (modèle de calendrier)
 saisies/     (à créer) vos fichiers de saisie J01.txt, J02.txt… : historique de ce qui a été saisi
 site/        index.html, style.css, app.js, data.json

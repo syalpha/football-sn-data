@@ -251,6 +251,20 @@ class InitRealTest(unittest.TestCase):
         with self.assertRaises(build.DataError):
             init_real.make_teams(["Équipe A", "equipe a"])
 
+    def test_city_in_parentheses_and_readable_short_codes(self):
+        rows = init_real.make_teams(["ASC HLM (Dakar)", "ASC Jaraaf", "ASC La Linguère (Saint-Louis)", "US Gorée", "AS Pikine",
+                                     "Stade de Mbour", "Dakar Sacré-Cœur", "Diambars de Saly", "ASC Jaraaf Club"])
+        by = {r[1]: r for r in rows}
+        self.assertEqual((by["ASC HLM"][3], by["ASC HLM"][2]), ("Dakar", "HLM"))
+        self.assertEqual(by["ASC La Linguère"][3], "Saint-Louis")
+        self.assertEqual(by["ASC Jaraaf"][3], "")
+        self.assertEqual([by[n][2] for n in ("ASC La Linguère", "US Gorée", "AS Pikine", "Stade de Mbour", "Diambars de Saly")],
+                         ["LIN", "GOR", "PIK", "MBO", "DIA"])
+        self.assertEqual(by["Dakar Sacré-Cœur"][2], "SAC")
+        self.assertEqual(init_real.short_code("Dakar FC"), "DAK")  # seul mot distinctif : repli sur le nom complet
+        self.assertEqual(len({r[2] for r in rows}), len(rows), "sigles uniques même en cas de collision")
+        self.assertEqual(by["ASC Jaraaf"][2], "JAR")  # 1er servi ; « ASC Jaraaf Club » reçoit un sigle de repli distinct
+
     def test_refuses_real_data_without_force_and_does_nothing_without_oui(self):
         d = make_dir("1,2026-09-12,alpha,beta,1,0\n")
         args = ["--competition", "C", "--season", "S", "--equipes", "A1; B1", "--oui", "--data-dir", str(d)]
