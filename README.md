@@ -92,7 +92,7 @@ Ajoutez `--dry-run` pour tout contrôler sans rien écrire. L'importeur :
 - conserve une copie brute dans `data/sources/` et génère `saisies/J01.txt`… ;
 - renseigne la source, l'auteur, la date de mise à jour et l'URL dans `data/meta.json` ; le site les affiche en pied de page (la licence RSSSF exige de citer l'auteur).
 
-Limites : le document ne contient **ni buteurs ni passeurs** (onglets Buteurs et Joueurs vides tant que vous ne remplissez pas `data/goals.csv`) et n'est à jour que jusqu'à sa date de mise à jour (19 nov. 2026, 5 journées). Pour rafraîchir, relancez la commande avec `--force`. Au-delà, la saisie manuelle (`scripts/saisie.py`) reste possible ; vérifiez les conditions d'utilisation de toute autre source avant de la réutiliser.
+Limites : le document ne contient **ni buteurs ni passeurs** (onglets Buteurs et Joueurs vides tant que vous ne remplissez pas `data/goals.csv`) et n'est à jour que jusqu'à sa date de mise à jour (19 nov. 2026, 5 journées). Pour rafraîchir à la main, relancez la commande **sans `--init`** (elle ne touche ni aux équipes ni à `goals.csv`). Le workflow `.github/workflows/refresh.yml` le fait chaque lundi : il vérifie le classement, commite seulement s'il y a du nouveau, puis redéploie le site ; si RSSSF change de format ou si le classement ne colle plus, il échoue sans rien écrire. Au-delà, la saisie manuelle (`scripts/saisie.py`) reste possible ; vérifiez les conditions d'utilisation de toute autre source avant de la réutiliser.
 
 ## Mise en ligne (GitHub Pages)
 Le workflow `.github/workflows/pages.yml` teste, génère `data.json` et publie `site/` à chaque push sur `main`.
