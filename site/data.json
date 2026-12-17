@@ -1,0 +1,971 @@
+{
+ "meta": {
+  "competition": "Championnat de démonstration",
+  "season": "2026-27 (DÉMO)",
+  "demo": true,
+  "source": "Données fictives générées par scripts/make_demo.py",
+  "generated": "2026-12-17 10:15 UTC",
+  "matchdays": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "current_matchday": 10
+ },
+ "teams": {
+  "dak": {
+   "name": "Dakar Océan FC",
+   "short": "DAK",
+   "city": "Dakar",
+   "color": "#1f77b4"
+  },
+  "thi": {
+   "name": "Thiès Rail Club",
+   "short": "THI",
+   "city": "Thiès",
+   "color": "#d62728"
+  },
+  "sai": {
+   "name": "Saint-Louis Lagune",
+   "short": "STL",
+   "city": "Saint-Louis",
+   "color": "#2ca02c"
+  },
+  "tou": {
+   "name": "Touba Étoile",
+   "short": "TOU",
+   "city": "Touba",
+   "color": "#9467bd"
+  },
+  "kao": {
+   "name": "Kaolack Sel FC",
+   "short": "KAO",
+   "city": "Kaolack",
+   "color": "#e08a00"
+  },
+  "zig": {
+   "name": "Ziguinchor Casamance",
+   "short": "ZIG",
+   "city": "Ziguinchor",
+   "color": "#17becf"
+  },
+  "mbo": {
+   "name": "Mbour Petite-Côte",
+   "short": "MBO",
+   "city": "Mbour",
+   "color": "#8c564b"
+  },
+  "tam": {
+   "name": "Tambacounda Savane",
+   "short": "TAM",
+   "city": "Tambacounda",
+   "color": "#e377c2"
+  }
+ },
+ "standings": [
+  {
+   "team": "tou",
+   "p": 10,
+   "w": 6,
+   "d": 2,
+   "l": 2,
+   "gf": 18,
+   "ga": 12,
+   "gd": 6,
+   "pts": 20,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "W",
+    "W"
+   ],
+   "rank": 1
+  },
+  {
+   "team": "sai",
+   "p": 10,
+   "w": 5,
+   "d": 2,
+   "l": 3,
+   "gf": 14,
+   "ga": 15,
+   "gd": -1,
+   "pts": 17,
+   "form": [
+    "W",
+    "L",
+    "D",
+    "L",
+    "W"
+   ],
+   "rank": 2
+  },
+  {
+   "team": "tam",
+   "p": 10,
+   "w": 4,
+   "d": 3,
+   "l": 3,
+   "gf": 16,
+   "ga": 10,
+   "gd": 6,
+   "pts": 15,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "L"
+   ],
+   "rank": 3
+  },
+  {
+   "team": "thi",
+   "p": 10,
+   "w": 4,
+   "d": 3,
+   "l": 3,
+   "gf": 12,
+   "ga": 12,
+   "gd": 0,
+   "pts": 15,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "L"
+   ],
+   "rank": 4
+  },
+  {
+   "team": "mbo",
+   "p": 10,
+   "w": 3,
+   "d": 3,
+   "l": 4,
+   "gf": 17,
+   "ga": 19,
+   "gd": -2,
+   "pts": 12,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "L",
+    "W"
+   ],
+   "rank": 5
+  },
+  {
+   "team": "zig",
+   "p": 10,
+   "w": 3,
+   "d": 3,
+   "l": 4,
+   "gf": 14,
+   "ga": 18,
+   "gd": -4,
+   "pts": 12,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "W"
+   ],
+   "rank": 6
+  },
+  {
+   "team": "kao",
+   "p": 10,
+   "w": 3,
+   "d": 2,
+   "l": 5,
+   "gf": 12,
+   "ga": 13,
+   "gd": -1,
+   "pts": 11,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "D",
+    "L"
+   ],
+   "rank": 7
+  },
+  {
+   "team": "dak",
+   "p": 10,
+   "w": 2,
+   "d": 2,
+   "l": 6,
+   "gf": 11,
+   "ga": 15,
+   "gd": -4,
+   "pts": 8,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "W",
+    "L"
+   ],
+   "rank": 8
+  }
+ ],
+ "matches": [
+  {
+   "matchday": 1,
+   "date": "2026-09-12",
+   "home": "dak",
+   "away": "tam",
+   "hg": 2,
+   "ag": 3,
+   "played": true
+  },
+  {
+   "matchday": 1,
+   "date": "2026-09-12",
+   "home": "kao",
+   "away": "tou",
+   "hg": 4,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 1,
+   "date": "2026-09-12",
+   "home": "mbo",
+   "away": "thi",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 1,
+   "date": "2026-09-12",
+   "home": "sai",
+   "away": "zig",
+   "hg": 2,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 2,
+   "date": "2026-09-19",
+   "home": "kao",
+   "away": "thi",
+   "hg": 1,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 2,
+   "date": "2026-09-19",
+   "home": "mbo",
+   "away": "dak",
+   "hg": 2,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 2,
+   "date": "2026-09-19",
+   "home": "sai",
+   "away": "tou",
+   "hg": 0,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 2,
+   "date": "2026-09-19",
+   "home": "tam",
+   "away": "zig",
+   "hg": 3,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 3,
+   "date": "2026-09-26",
+   "home": "dak",
+   "away": "zig",
+   "hg": 2,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 3,
+   "date": "2026-09-26",
+   "home": "kao",
+   "away": "mbo",
+   "hg": 1,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 3,
+   "date": "2026-09-26",
+   "home": "sai",
+   "away": "thi",
+   "hg": 2,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 3,
+   "date": "2026-09-26",
+   "home": "tam",
+   "away": "tou",
+   "hg": 0,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 4,
+   "date": "2026-10-03",
+   "home": "kao",
+   "away": "dak",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 4,
+   "date": "2026-10-03",
+   "home": "sai",
+   "away": "mbo",
+   "hg": 2,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 4,
+   "date": "2026-10-03",
+   "home": "tam",
+   "away": "thi",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 4,
+   "date": "2026-10-03",
+   "home": "zig",
+   "away": "tou",
+   "hg": 3,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 5,
+   "date": "2026-10-10",
+   "home": "dak",
+   "away": "tou",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 5,
+   "date": "2026-10-10",
+   "home": "sai",
+   "away": "kao",
+   "hg": 4,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 5,
+   "date": "2026-10-10",
+   "home": "tam",
+   "away": "mbo",
+   "hg": 4,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 5,
+   "date": "2026-10-10",
+   "home": "zig",
+   "away": "thi",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 6,
+   "date": "2026-10-17",
+   "home": "sai",
+   "away": "dak",
+   "hg": 1,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 6,
+   "date": "2026-10-17",
+   "home": "tam",
+   "away": "kao",
+   "hg": 0,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 6,
+   "date": "2026-10-17",
+   "home": "tou",
+   "away": "thi",
+   "hg": 2,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 6,
+   "date": "2026-10-17",
+   "home": "zig",
+   "away": "mbo",
+   "hg": 1,
+   "ag": 4,
+   "played": true
+  },
+  {
+   "matchday": 7,
+   "date": "2026-10-24",
+   "home": "dak",
+   "away": "thi",
+   "hg": 0,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 7,
+   "date": "2026-10-24",
+   "home": "tam",
+   "away": "sai",
+   "hg": 4,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 7,
+   "date": "2026-10-24",
+   "home": "tou",
+   "away": "mbo",
+   "hg": 4,
+   "ag": 4,
+   "played": true
+  },
+  {
+   "matchday": 7,
+   "date": "2026-10-24",
+   "home": "zig",
+   "away": "kao",
+   "hg": 2,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 8,
+   "date": "2026-10-31",
+   "home": "tam",
+   "away": "dak",
+   "hg": 0,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 8,
+   "date": "2026-10-31",
+   "home": "thi",
+   "away": "mbo",
+   "hg": 1,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 8,
+   "date": "2026-10-31",
+   "home": "tou",
+   "away": "kao",
+   "hg": 1,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 8,
+   "date": "2026-10-31",
+   "home": "zig",
+   "away": "sai",
+   "hg": 1,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 9,
+   "date": "2026-11-07",
+   "home": "dak",
+   "away": "mbo",
+   "hg": 3,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 9,
+   "date": "2026-11-07",
+   "home": "thi",
+   "away": "kao",
+   "hg": 1,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 9,
+   "date": "2026-11-07",
+   "home": "tou",
+   "away": "sai",
+   "hg": 3,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 9,
+   "date": "2026-11-07",
+   "home": "zig",
+   "away": "tam",
+   "hg": 1,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 10,
+   "date": "2026-11-14",
+   "home": "mbo",
+   "away": "kao",
+   "hg": 2,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 10,
+   "date": "2026-11-14",
+   "home": "thi",
+   "away": "sai",
+   "hg": 1,
+   "ag": 2,
+   "played": true
+  },
+  {
+   "matchday": 10,
+   "date": "2026-11-14",
+   "home": "tou",
+   "away": "tam",
+   "hg": 2,
+   "ag": 0,
+   "played": true
+  },
+  {
+   "matchday": 10,
+   "date": "2026-11-14",
+   "home": "zig",
+   "away": "dak",
+   "hg": 2,
+   "ag": 1,
+   "played": true
+  },
+  {
+   "matchday": 11,
+   "date": "2026-11-21",
+   "home": "dak",
+   "away": "kao",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 11,
+   "date": "2026-11-21",
+   "home": "mbo",
+   "away": "sai",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 11,
+   "date": "2026-11-21",
+   "home": "thi",
+   "away": "tam",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 11,
+   "date": "2026-11-21",
+   "home": "tou",
+   "away": "zig",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 12,
+   "date": "2026-11-28",
+   "home": "kao",
+   "away": "sai",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 12,
+   "date": "2026-11-28",
+   "home": "mbo",
+   "away": "tam",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 12,
+   "date": "2026-11-28",
+   "home": "thi",
+   "away": "zig",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 12,
+   "date": "2026-11-28",
+   "home": "tou",
+   "away": "dak",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 13,
+   "date": "2026-12-05",
+   "home": "dak",
+   "away": "sai",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 13,
+   "date": "2026-12-05",
+   "home": "kao",
+   "away": "tam",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 13,
+   "date": "2026-12-05",
+   "home": "mbo",
+   "away": "zig",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 13,
+   "date": "2026-12-05",
+   "home": "thi",
+   "away": "tou",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 14,
+   "date": "2026-12-12",
+   "home": "kao",
+   "away": "zig",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 14,
+   "date": "2026-12-12",
+   "home": "mbo",
+   "away": "tou",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 14,
+   "date": "2026-12-12",
+   "home": "sai",
+   "away": "tam",
+   "hg": null,
+   "ag": null,
+   "played": false
+  },
+  {
+   "matchday": 14,
+   "date": "2026-12-12",
+   "home": "thi",
+   "away": "dak",
+   "hg": null,
+   "ag": null,
+   "played": false
+  }
+ ],
+ "rank_history": {
+  "matchdays": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ranks": {
+   "dak": [
+    5,
+    7,
+    7,
+    6,
+    6,
+    7,
+    8,
+    8,
+    8,
+    8
+   ],
+   "thi": [
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4
+   ],
+   "sai": [
+    2,
+    5,
+    3,
+    3,
+    2,
+    1,
+    2,
+    3,
+    4,
+    2
+   ],
+   "tou": [
+    8,
+    6,
+    5,
+    8,
+    5,
+    5,
+    4,
+    2,
+    1,
+    1
+   ],
+   "kao": [
+    1,
+    2,
+    1,
+    1,
+    4,
+    3,
+    5,
+    5,
+    5,
+    7
+   ],
+   "zig": [
+    7,
+    8,
+    8,
+    7,
+    7,
+    8,
+    7,
+    7,
+    7,
+    6
+   ],
+   "mbo": [
+    6,
+    4,
+    6,
+    5,
+    8,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "tam": [
+    3,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "stats": {
+  "played": 40,
+  "goals": 114,
+  "goals_per_match": 2.85,
+  "home_wins_pct": 48,
+  "draws_pct": 25,
+  "away_wins_pct": 28,
+  "goals_per_matchday": [
+   {
+    "matchday": 1,
+    "goals": 14,
+    "matches": 4
+   },
+   {
+    "matchday": 2,
+    "goals": 10,
+    "matches": 4
+   },
+   {
+    "matchday": 3,
+    "goals": 8,
+    "matches": 4
+   },
+   {
+    "matchday": 4,
+    "goals": 15,
+    "matches": 4
+   },
+   {
+    "matchday": 5,
+    "goals": 15,
+    "matches": 4
+   },
+   {
+    "matchday": 6,
+    "goals": 10,
+    "matches": 4
+   },
+   {
+    "matchday": 7,
+    "goals": 15,
+    "matches": 4
+   },
+   {
+    "matchday": 8,
+    "goals": 5,
+    "matches": 4
+   },
+   {
+    "matchday": 9,
+    "goals": 11,
+    "matches": 4
+   },
+   {
+    "matchday": 10,
+    "goals": 11,
+    "matches": 4
+   }
+  ],
+  "best_attack": [
+   {
+    "team": "tou",
+    "value": 18,
+    "p": 10
+   },
+   {
+    "team": "mbo",
+    "value": 17,
+    "p": 10
+   },
+   {
+    "team": "tam",
+    "value": 16,
+    "p": 10
+   },
+   {
+    "team": "sai",
+    "value": 14,
+    "p": 10
+   },
+   {
+    "team": "zig",
+    "value": 14,
+    "p": 10
+   }
+  ],
+  "best_defense": [
+   {
+    "team": "tam",
+    "value": 10,
+    "p": 10
+   },
+   {
+    "team": "thi",
+    "value": 12,
+    "p": 10
+   },
+   {
+    "team": "tou",
+    "value": 12,
+    "p": 10
+   },
+   {
+    "team": "kao",
+    "value": 13,
+    "p": 10
+   },
+   {
+    "team": "dak",
+    "value": 15,
+    "p": 10
+   }
+  ],
+  "biggest_win": {
+   "matchday": 1,
+   "date": "2026-09-12",
+   "home": "kao",
+   "away": "tou",
+   "hg": 4,
+   "ag": 0,
+   "played": true
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "competition": "Championnat de démonstration",
+  "season": "2026-27 (DÉMO)",
+  "demo": true,
+  "source": "Données fictives générées par scripts/make_demo.py"
+}
